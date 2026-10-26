@@ -1,0 +1,70 @@
+{
+  "duplicates": {
+    "pbe": {
+      "conflicting_label_hashes": [],
+      "distinct_structure_hashes": 2654,
+      "extra_records": 0
+    },
+    "r2scan": {
+      "conflicting_label_hashes": [],
+      "distinct_structure_hashes": 2503,
+      "extra_records": 0
+    }
+  },
+  "energy_delta_r2scan_minus_pbe_eV_per_atom": {
+    "max": -0.762497643333333,
+    "min": -14.285741023333335,
+    "p50": -2.551933833333333,
+    "p95": -0.8726943635416667
+  },
+  "energy_rounding_atol_eV": 5e-07,
+  "excluded_pairs": 0,
+  "filtered_rows": {
+    "pbe": 2654,
+    "r2scan": 2503
+  },
+  "geometry_atol_A": 1e-08,
+  "independent_parent_groups": 365,
+  "large_force_flag_threshold_eV_per_A": 20,
+  "large_force_flagged_pairs": 10,
+  "matched_source_and_hash_keys": 2496,
+  "max_atom_force_norm_eV_per_A": {
+    "pbe": {
+      "max": 164.95948063260838,
+      "min": 0.0,
+      "p50": 1.3184258758530571,
+      "p95": 4.122941680952192
+    },
+    "r2scan": {
+      "max": 167.78144604343626,
+      "min": 0.0,
+      "p50": 1.3852078624793904,
+      "p95": 4.092037805751183
+    }
+  },
+  "normalization_fitted": false,
+  "original_pbe_records_verified": 2654,
+  "preliminary_proposal_count": 2496,
+  "release": "2025.2",
+  "reproduces_proposal_count": true,
+  "splits_created": false,
+  "systems_with_fewer_than_three_parents": [],
+  "systems_with_parent_exceeding_70_percent": [
+    "Hf-O"
+  ],
+  "total_source_rows": {
+    "pbe": 433189,
+    "r2scan": 386544
+  },
+  "units": {
+    "energy": "eV (total)",
+    "forces": "eV/Angstrom",
+    "positions": "Angstrom"
+  },
+  "units_source": "https://colabfit.org/docs/configuration_schema",
+  "unmatched": {
+    "pbe": 158,
+    "r2scan": 7
+  },
+  "valid_unique_pairs": 2496
+}

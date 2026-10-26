@@ -1,0 +1,66 @@
+{
+  "release": "2025.2",
+  "sources": [
+    {
+      "key": "pbe",
+      "repo_id": "colabfit/MatPES-PBE-2025.2",
+      "revision": "7e0c9f088cf0051e9b27021ca19d532d7ef4ea72",
+      "files": [
+        {
+          "path": "co/co_0.parquet",
+          "bytes": 294010846,
+          "sha256": "5e82fe9985f68132a019e6df8bebe97110561dc4220b0a638fffdba7862cd116"
+        },
+        {
+          "path": "README.md",
+          "bytes": 3587,
+          "sha256": "802a7488fb47a7b2119dcc96ef3417751a938bd9d5392489657ffb920d441baf"
+        },
+        {
+          "path": "ds.parquet",
+          "bytes": 20840,
+          "sha256": "fb52e22eff006b65f3f9bd95ab1c922e4257b31bf2e684453ef49847def02c71"
+        }
+      ]
+    },
+    {
+      "key": "r2scan",
+      "repo_id": "colabfit/MatPES-R2SCAN-2025.2",
+      "revision": "63d4b8f976d17dd28cd66e151b66b10ba281afd3",
+      "files": [
+        {
+          "path": "co/co_0.parquet",
+          "bytes": 250328782,
+          "sha256": "09b4d9ff7cdb7879bed43a4987f7384af5848ae8ce4965edc2259b818ff035d5"
+        },
+        {
+          "path": "README.md",
+          "bytes": 3608,
+          "sha256": "baa548d82ea316d89cc100f2571d09f48f2ccdeeafda6d0cf3a61a969d96e749"
+        },
+        {
+          "path": "ds.parquet",
+          "bytes": 20935,
+          "sha256": "0c9a5dd999366219581c8849c6e455d8e3445c7521b7fcf5994090051096deaf"
+        }
+      ]
+    },
+    {
+      "key": "original",
+      "repo_id": "materialyze/matpes",
+      "revision": "47d2cc020cf913b5a48a3480136a128dddc0a92c",
+      "files": [
+        {
+          "path": "MatPES-PBE-2025.2.jsonl",
+          "bytes": 2358285238,
+          "sha256": "5a225b1bc5c85523da8a2252a606ed4a5a0a8f1eca4615500d57d3185b10660d"
+        },
+        {
+          "path": "README.md",
+          "bytes": 6365,
+          "sha256": "eabe87aee8fcd0eb4fe97771a4c05050ab0a14556cac3c83c81e4c71a0978c18"
+        }
+      ]
+    }
+  ]
+}

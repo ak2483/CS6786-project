@@ -1,0 +1,17 @@
+# Cost-aware multi-fidelity active learning: project outline
+
+**Goal:** Test whether choosing both a configuration and its labeling fidelity can improve r²SCAN energy/force prediction at lower labeling cost. The emphasis is demonstrating the ML method using existing data; new DFT calculations and molecular dynamics are stretch goals.
+
+1. **Build a paired binary-oxide benchmark.** Use MatPES 2025.2 structures containing oxygen and exactly one of Li, Na, K, Mg, Ca, Al, Si, Ti, Zr, Hf, Zn, Ga, In, Sn, or Ge. A preliminary audit found **2,496 unique structures** with matched PBE/r²SCAN records. Reproduce this count, verify geometry and force ordering, and check units, duplicates, and label completeness. Sources: [PBE](https://huggingface.co/datasets/colabfit/MatPES-PBE-2025.2) and [r²SCAN](https://huggingface.co/datasets/colabfit/MatPES-R2SCAN-2025.2).
+
+2. **Create independent evaluation splits.** Aim for a 70/15/15 acquisition-pool/validation/test split, keeping configurations from the same parent material or trajectory together. Keep both fidelities of each structure in the same split. Reserve test labels for final evaluation and hide unrevealed acquisition-pool labels from the learner.
+
+3. **Train a fidelity-aware potential with uncertainty estimates.** Use a small E(3)-equivariant network with a shared backbone and separate PBE/r²SCAN energy heads. Obtain forces by differentiating energy and train on available energy/force labels. Start with three independently initialized models to estimate uncertainty and cross-fidelity covariance. Train from scratch to avoid prior exposure to hidden labels.
+
+4. **Implement cost-aware acquisition.** Score each unobserved configuration–fidelity pair by its estimated reduction in **r²SCAN predictive uncertainty per unit cost**. Use ensemble covariance and an approximate Gaussian conditioning calculation; begin with energy-based selection and assess force-aware selection if feasible. The key hypothesis is that cross-fidelity information identifies when a cheap PBE label will help the target predictions.
+
+5. **Run retrospective active learning.** Start with approximately 100 paired seed structures. Repeatedly select a batch of about 25 queries, reveal their stored energy/force labels, charge their costs, and update the models. Test assumed PBE:r²SCAN cost ratios of 1:2, 1:5, and 1:10. Give every policy the same initial labels, seed cost, and budget checkpoints. Repeat with at least three acquisition seeds. These experiments measure savings under an assumed cost model, not measured DFT runtime savings.
+
+6. **Compare policies and diagnose results.** Compare the proposed rule with r²SCAN-only uncertainty sampling, random configuration/fidelity selection, and per-fidelity uncertainty divided by cost. Plot held-out r²SCAN energy and force MAE against cumulative cost, including variability across runs. Examine uncertainty calibration, per-system errors, and budget allocation between fidelities. Prioritize cost-ratio sensitivity and an ablation of cross-fidelity information.
+
+**Contribution and deliverable:** A controlled comparison of adaptive fidelity-selection policies, with reproducible data splits, learning curves, and analysis of when cheap labels help. Joint multi-fidelity potentials already exist; the proposed contribution concerns acquisition behavior and budget efficiency. Suggested division: data/splits, model training, and acquisition/evaluation, with interpretation shared across the team.
