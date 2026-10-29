@@ -1,0 +1,22 @@
+{
+  "canonical_oracle_sha256": "1990611db3df29f3d4207d9ec75f59859250619f0bdab9783965c2199d52ebe4",
+  "split_manifest_sha256": "1eed19be4d8a00cd44bed3b8e174c5a796c91c809941bbc587108d1d42037b18",
+  "stores": {
+    "acquisition_pool": {
+      "path": "data/processed/labels/acquisition_pool.jsonl",
+      "sha256": "5b6f1c07bf446c11b344366ba658f1177f24323fa7beb1151fe81bb0089689bd",
+      "structures": 1747
+    },
+    "test": {
+      "path": "data/processed/labels/test.jsonl",
+      "sha256": "cbfb199149f91b0618a2348c21c0ef76c6f0837fb2280df8993729e7e1a1ab08",
+      "structures": 374
+    },
+    "validation": {
+      "path": "data/processed/labels/validation.jsonl",
+      "sha256": "7ffcb36a90ac51c6db3c3dceab68719154d1f8d5e6b71dbb4563d4a89f64e89f",
+      "structures": 375
+    }
+  },
+  "version": "1"
+}

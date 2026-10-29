@@ -9,20 +9,21 @@ decisions before comparing model performance.
 1. **Finalize curation rules — complete.** Review the ten large-force cases;
    check for near-duplicate periodic geometries across parent IDs. Record any
    exclusions and additional grouping constraints before making splits.
-2. **Freeze evaluation splits — pending.** Aim for 70/15/15 acquisition pool,
+2. **Freeze evaluation splits — complete.** Aim for 70/15/15 acquisition pool,
    validation and test; keep parents, related geometries and both fidelities
    together. Report actual system coverage and proportions, especially Hf–O.
-3. **Choose initial seeds — pending.** Create three reproducible sets of about
+3. **Choose initial seeds — complete.** Create three reproducible sets of about
    100 paired acquisition-pool structures, covering systems and diverse parents
    using geometry/provenance only. Share each seed set across acquisition policies.
-4. **Implement the label oracle — pending.** Reveal energy and all forces for a
+4. **Implement the label oracle — complete.** Reveal energy and all forces for a
    requested structure–fidelity pair; record reveals and charge costs. Keep
    validation/test labels outside acquisition.
-5. **Build the training adapter — pending.** Agree on the interface with the
-   model teammate; preserve atom ordering, periodic geometry, fidelity and label
-   masks. Fit offsets/scales only from currently revealed training labels.
-6. **Check integration — pending.** Verify batching, force ordering, masked
-   labels and a small training run before launching full experiments.
+5. **Build the training adapter — complete for the agreed framework-independent
+   interface.** Preserve atom ordering, periodic geometry, fidelity and label
+   masks. Keep raw units; any future offsets/scales use revealed training labels.
+6. **Check integration — data checks complete; model training pending.** Batching,
+   force ordering, missing-label masks and oracle replay are verified. Connect
+   the chosen model and run a small training/force-gradient check next.
 
 ## Concise work notes
 
@@ -75,4 +76,54 @@ decisions before comparing model performance.
 - Reproduce: `.venv/bin/python scripts/review_curation.py`. **13 tests pass**,
   including periodic contacts, permuted/translated structures, supercells,
   displaced/species-mismatched structures and transitive parent grouping.
-  Next: step 2; no splits or normalization have been created.
+  Curation checkpoint: **`6130e48`**. The original benchmark remains unchanged.
+
+### Split and training interface notes
+
+- **2026-10-29 — steps 2–5:** Frozen split and seed manifests, partitioned label
+  stores, cost-aware oracle and NumPy batch adapter are ready. The user selected
+  framework-independent loaders while the model implementation is undecided.
+
+| Partition | Structures | Fraction | Curation groups | Parents |
+| --- | ---: | ---: | ---: | ---: |
+| Acquisition pool | 1,747 | 69.992% | 195 | 196 |
+| Validation | 375 | 15.024% | 78 | 81 |
+| Test | 374 | 14.984% | 85 | 88 |
+
+- All **15 systems appear in every split**. Parent, curation-group and structure
+  overlaps are zero; a structure's two fidelities always share its partition.
+  Split generation reads geometry/provenance only. The seeded, group-constrained
+  count-balancing optimization achieved a **0.761% objective gap** against a
+  2% stopping target; exact optimality is not claimed. Global structure counts
+  are hard constraints. The saved manifest is authoritative; regeneration is
+  explicit, and ordinary reruns validate it without changing assignments.
+- Group integrity takes priority over per-system fractions: Hf–O is **43/4/6**,
+  Ca–O **69/36/9**, and Zn–O **109/18/35**. Hf–O's pool has one parent;
+  Ca–O/Ga–O validation and In–O/Zn–O test each have one independent group.
+  Report these limits alongside per-system errors. Full counts:
+  [`reports/split_coverage.csv`](reports/split_coverage.csv).
+- Initial runs **`run_0`/`run_1`/`run_2`**, random seeds **6786/6787/6788**:
+  each contains **100 paired structures**, all 15 systems and **85 curation
+  groups**. Within-system sampling uses distinct groups before reusing one.
+  These are repeated acquisition initializations on the same frozen evaluation
+  split; policies share the same initialization within each run.
+- A seed reveals **200 structure–fidelity labels**. With PBE cost 1 and r²SCAN
+  cost 2/5/10, initial costs are **300/600/1,100**. Include that seed cost in every
+  policy's budget; r²SCAN-only refers to subsequent acquisitions.
+- `training_data.py` loads only the acquisition label partition for its oracle.
+  Held-out queries are rejected, batches reveal atomically, repeat queries are
+  free, and the serialized ledger supports verified replay. Validation and final
+  test references have separate driver methods. Partitioned labels exactly
+  reproduce the canonical paired source; original geometry/labels are unchanged.
+- NumPy batches retain ordered species, Cartesian positions, cell, PBC, atom
+  offsets, fidelity indices (**PBE=0, r²SCAN=1**), total energies and forces.
+  Missing labels have false masks and zero placeholders; never include those
+  placeholders in the loss. No normalization or elemental offsets have been fit.
+- **26 tests** and **nine end-to-end run/cost scenarios** pass, including
+  held-out isolation, seed selection, exact label partitioning, budget accounting,
+  state replay, force ordering and missing-label masks. See
+  [`reports/training_data_checks.json`](reports/training_data_checks.json).
+  These checks do not train or validate an interatomic potential.
+- **Next:** select the model and periodic neighbor cutoff, connect the batch
+  adapter, then overfit a small revealed subset and verify forces from energy
+  gradients before launching the ensemble or acquisition experiments.

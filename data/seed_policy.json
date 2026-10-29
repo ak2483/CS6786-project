@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "structures_per_run": 100,
+  "random_seeds": [6786, 6787, 6788],
+  "rule": "Allocate at least one structure per chemical system, distributing the remaining places proportionally to remaining system capacity by largest remainders. Within each system, sample one structure from each shuffled curation group before reusing a group. Select using geometry and provenance only. Reveal both fidelities of each seed; every acquisition policy shares the same seed set within a run."
+}

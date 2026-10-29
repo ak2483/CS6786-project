@@ -1,0 +1,8 @@
+{
+  "version": "1",
+  "ratios": {"acquisition_pool": 0.7, "validation": 0.15, "test": 0.15},
+  "tie_break_seed": 6786,
+  "group_balance_weight": 0.05,
+  "solver_relative_gap": 0.02,
+  "rule": "Assign whole curation groups; require every chemical system in every split; enforce largest-remainder global structure counts. Aggregate exchangeable groups by chemical system and structure count, then minimize summed absolute per-system deviations from target structure fractions plus 0.05 times deviations from target group fractions. Solve to a 2% relative objective gap without a wall-clock cutoff and use seeded assignment within exchangeable buckets. Energy and force labels are never read."
+}
