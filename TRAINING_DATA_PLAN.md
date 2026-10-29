@@ -1,5 +1,17 @@
 # Training data preparation plan
 
+## Teammate handoff
+
+**Data preparation is complete.** The frozen split, three seed runs, label stores,
+oracle and NumPy batch adapter are ready. Start with the
+[README usage example](README.md#use-the-training-data) and use `Benchmark` in
+`training_data.py` to access them.
+
+**Next:** connect the chosen model, build periodic neighbor graphs, then train on
+a small revealed batch and check that predicted forces equal negative energy gradients.
+Keep validation and test labels out of acquisition; use test labels only after
+model and policy choices are frozen.
+
 Starting point: 2,496 audited paired structures across 365 parent materials and
 15 oxide systems. Preserve the original processed benchmark and record curation
 decisions before comparing model performance.
