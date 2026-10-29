@@ -1,0 +1,332 @@
+[
+  {
+    "chemical_system": "Li-O",
+    "closest_contact": {
+      "atom_indices": [
+        4,
+        5
+      ],
+      "distance_A": 0.8071355307660414,
+      "image": [
+        0,
+        0,
+        -1
+      ],
+      "species": [
+        "O",
+        "O"
+      ]
+    },
+    "cross_fidelity_force_cosine": 0.9999790970945975,
+    "max_cross_fidelity_force_difference_eV_per_A": 3.5523811488501997,
+    "max_force_eV_per_A": {
+      "pbe": 164.95948063260838,
+      "r2scan": 167.78144604343626
+    },
+    "net_force_norm_eV_per_A": {
+      "pbe": 1.4142140562079794e-08,
+      "r2scan": 1.0000007932831225e-08
+    },
+    "nsites": 6,
+    "parent_id": "mp-1094135",
+    "source_id": "matpes-20240214_1094135_0",
+    "structure_id": "74fde7aeb94cfbffbc3dc279d479d4c83c8895f28b249f138ac9b127d04a030c46811dd468189b0d18ed23a4a5837e31cbabf302aec457a564f37751cb0e3831"
+  },
+  {
+    "chemical_system": "Ge-O",
+    "closest_contact": {
+      "atom_indices": [
+        26,
+        23
+      ],
+      "distance_A": 1.0003997126149164,
+      "image": [
+        0,
+        0,
+        0
+      ],
+      "species": [
+        "O",
+        "O"
+      ]
+    },
+    "cross_fidelity_force_cosine": 0.9989969517927857,
+    "max_cross_fidelity_force_difference_eV_per_A": 0.7833637495998604,
+    "max_force_eV_per_A": {
+      "pbe": 34.418253917806354,
+      "r2scan": 33.78220321226175
+    },
+    "net_force_norm_eV_per_A": {
+      "pbe": 2.828426885780988e-08,
+      "r2scan": 3.162277217674869e-08
+    },
+    "nsites": 30,
+    "parent_id": "mp-1181291",
+    "source_id": "matpes-20240214_1181291_1",
+    "structure_id": "478956e504f640c3f0afd0e96a06f77e3c5dcff8eb708e42fa7763477f1e25f85550efe05591c1f9d9239c45e808b0840c1a27ecc7e6bfd6dd45ea9b3bd28962"
+  },
+  {
+    "chemical_system": "Ge-O",
+    "closest_contact": {
+      "atom_indices": [
+        26,
+        23
+      ],
+      "distance_A": 1.0406437575248688,
+      "image": [
+        0,
+        0,
+        0
+      ],
+      "species": [
+        "O",
+        "O"
+      ]
+    },
+    "cross_fidelity_force_cosine": 0.9976015762061261,
+    "max_cross_fidelity_force_difference_eV_per_A": 0.8370271501128695,
+    "max_force_eV_per_A": {
+      "pbe": 28.01015143202614,
+      "r2scan": 28.057953426560125
+    },
+    "net_force_norm_eV_per_A": {
+      "pbe": 2.2360680681765935e-08,
+      "r2scan": 4.358899003648486e-08
+    },
+    "nsites": 30,
+    "parent_id": "mp-1181291",
+    "source_id": "matpes-20240214_1181291_6",
+    "structure_id": "00bf117f3e95d29dc876dcf09c3e71a5adc082100f3ac9c64624a069c3c84b786a83b50e427984dc0760a290e2e76fd69828bebf97b584e1d3dbd94a2b17bc09"
+  },
+  {
+    "chemical_system": "Ge-O",
+    "closest_contact": {
+      "atom_indices": [
+        23,
+        26
+      ],
+      "distance_A": 1.070210084789023,
+      "image": [
+        -1,
+        0,
+        0
+      ],
+      "species": [
+        "O",
+        "O"
+      ]
+    },
+    "cross_fidelity_force_cosine": 0.996602712079028,
+    "max_cross_fidelity_force_difference_eV_per_A": 0.8067376747319052,
+    "max_force_eV_per_A": {
+      "pbe": 20.985012850573693,
+      "r2scan": 20.940863777423722
+    },
+    "net_force_norm_eV_per_A": {
+      "pbe": 2.2360678658500537e-08,
+      "r2scan": 3.605551272026584e-08
+    },
+    "nsites": 30,
+    "parent_id": "mp-1181291",
+    "source_id": "matpes-20240214_1181291_7",
+    "structure_id": "f2e8fe774bd2ea3e64d17db91383dd329032a2943201e3024a3875ef8f6fd3a9e5bb609e915e8999e5014a47c561e53d6b9d7b1fb0346b0507b06c03e300d41a"
+  },
+  {
+    "chemical_system": "Ge-O",
+    "closest_contact": {
+      "atom_indices": [
+        23,
+        26
+      ],
+      "distance_A": 1.0481946225772993,
+      "image": [
+        0,
+        0,
+        0
+      ],
+      "species": [
+        "O",
+        "O"
+      ]
+    },
+    "cross_fidelity_force_cosine": 0.9975777779879678,
+    "max_cross_fidelity_force_difference_eV_per_A": 0.9068393562145607,
+    "max_force_eV_per_A": {
+      "pbe": 25.331815657829658,
+      "r2scan": 26.204222484838947
+    },
+    "net_force_norm_eV_per_A": {
+      "pbe": 2.999999727890814e-08,
+      "r2scan": 1.4142135545142433e-08
+    },
+    "nsites": 30,
+    "parent_id": "mp-1181291",
+    "source_id": "matpes-20240214_1181291_8",
+    "structure_id": "4cbeda8a946415769113b2be41278fab5485081fba1fa5f5cf61502977c6de4a90a857701d9b4e58bf69d74a550db721e98bd1aad29bda6eb82037ad84d99cad"
+  },
+  {
+    "chemical_system": "Ge-O",
+    "closest_contact": {
+      "atom_indices": [
+        26,
+        23
+      ],
+      "distance_A": 1.0243019381111387,
+      "image": [
+        0,
+        0,
+        0
+      ],
+      "species": [
+        "O",
+        "O"
+      ]
+    },
+    "cross_fidelity_force_cosine": 0.9984153265022582,
+    "max_cross_fidelity_force_difference_eV_per_A": 0.8221448849171948,
+    "max_force_eV_per_A": {
+      "pbe": 31.703255761555013,
+      "r2scan": 31.878426953117145
+    },
+    "net_force_norm_eV_per_A": {
+      "pbe": 1.414213569479199e-08,
+      "r2scan": 1.9999999545383716e-08
+    },
+    "nsites": 30,
+    "parent_id": "mp-1181291",
+    "source_id": "matpes-20240214_1181291_9",
+    "structure_id": "fbc72cb5b88967c74158219d467632d44785705b6f3582b576ca222198995a6628a394127c36afab91de7a354fd4be6d477fed924a3e8df3c57572f872bc04c7"
+  },
+  {
+    "chemical_system": "Ti-O",
+    "closest_contact": {
+      "atom_indices": [
+        3,
+        9
+      ],
+      "distance_A": 1.0651252304469794,
+      "image": [
+        0,
+        0,
+        0
+      ],
+      "species": [
+        "O",
+        "O"
+      ]
+    },
+    "cross_fidelity_force_cosine": 0.9995290453446336,
+    "max_cross_fidelity_force_difference_eV_per_A": 0.8713648446139612,
+    "max_force_eV_per_A": {
+      "pbe": 23.672274608879672,
+      "r2scan": 22.801502273014954
+    },
+    "net_force_norm_eV_per_A": {
+      "pbe": 2.2360678534374227e-08,
+      "r2scan": 1.0000000494336925e-08
+    },
+    "nsites": 11,
+    "parent_id": "mp-1217105",
+    "source_id": "matpes-20240214_1217105_0",
+    "structure_id": "df0f0eb41617ba866755dca2061d24516be8e9b5058a0888f200966c8c0141e1ac894354ab3e38feca7702dce34090437e45ff74a2cf0d5ff39513d96adffa2f"
+  },
+  {
+    "chemical_system": "Si-O",
+    "closest_contact": {
+      "atom_indices": [
+        0,
+        5
+      ],
+      "distance_A": 1.248109356326203,
+      "image": [
+        0,
+        0,
+        0
+      ],
+      "species": [
+        "Si",
+        "O"
+      ]
+    },
+    "cross_fidelity_force_cosine": 0.9991939313583253,
+    "max_cross_fidelity_force_difference_eV_per_A": 1.2397898607561102,
+    "max_force_eV_per_A": {
+      "pbe": 38.64915061364754,
+      "r2scan": 38.185670182940406
+    },
+    "net_force_norm_eV_per_A": {
+      "pbe": 1.0000001271493087e-08,
+      "r2scan": 2.2360680830717982e-08
+    },
+    "nsites": 15,
+    "parent_id": "mp-936187",
+    "source_id": "matpes-20240214_936187_0",
+    "structure_id": "77ffd5cb60513cfde7e3ffab1dee89568c1641aaa1def3a6e56ee0b512c3c841ee5c83ba822fafbe28074dd10737d6c6b8af5a7213134f1792486812bae6c0e7"
+  },
+  {
+    "chemical_system": "Si-O",
+    "closest_contact": {
+      "atom_indices": [
+        5,
+        0
+      ],
+      "distance_A": 1.1000098359206556,
+      "image": [
+        1,
+        1,
+        0
+      ],
+      "species": [
+        "O",
+        "Si"
+      ]
+    },
+    "cross_fidelity_force_cosine": 0.9997048999454761,
+    "max_cross_fidelity_force_difference_eV_per_A": 2.3402097636021173,
+    "max_force_eV_per_A": {
+      "pbe": 80.8978778253692,
+      "r2scan": 79.50778596178786
+    },
+    "net_force_norm_eV_per_A": {
+      "pbe": 1.732050720123912e-08,
+      "r2scan": 1.0000007044655353e-08
+    },
+    "nsites": 12,
+    "parent_id": "mp-1398433",
+    "source_id": "mp-1398433",
+    "structure_id": "3c7c29e7eff1c24161412f49742c9f3adfecfe816d4f705d5bc2d8f6925f0073b5612aa22933f5341d8e9f78c19c52e4ea720cab9d02448a8b0e04af8f26a488"
+  },
+  {
+    "chemical_system": "Si-O",
+    "closest_contact": {
+      "atom_indices": [
+        0,
+        5
+      ],
+      "distance_A": 1.2481121366403105,
+      "image": [
+        0,
+        0,
+        0
+      ],
+      "species": [
+        "Si",
+        "O"
+      ]
+    },
+    "cross_fidelity_force_cosine": 0.999196813383625,
+    "max_cross_fidelity_force_difference_eV_per_A": 1.2392602219718238,
+    "max_force_eV_per_A": {
+      "pbe": 38.64926383617086,
+      "r2scan": 38.18703255785989
+    },
+    "net_force_norm_eV_per_A": {
+      "pbe": 1.41421356162872e-08,
+      "r2scan": 1.4142135537783142e-08
+    },
+    "nsites": 15,
+    "parent_id": "mp-936187",
+    "source_id": "mp-936187",
+    "structure_id": "fdd0bf2385fbc4ba1d6734070bd7f7fb08cb2880c335098024cd7a13ec814bd3f1d67aed933c91a2a7f48b2845e3ae77e35888bc8fa4d822982fadde8252a568"
+  }
+]

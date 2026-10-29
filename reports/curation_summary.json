@@ -1,0 +1,35 @@
+{
+  "candidate_counts": {
+    "matcher_candidates": 2495,
+    "noninteger_site_ratio_pairs_common_supercell_screened": 95,
+    "same_reduced_composition_cross_parent_pairs": 45531
+  },
+  "cross_parent_match_pairs": 7,
+  "excluded_structures": 0,
+  "force_flagged_parents": 5,
+  "force_flagged_structures": 10,
+  "input_sha256": {
+    "data/curation_policy.json": "4bb3a1cb589904facb077f369c47e55c5aafd53a2b128cc5e673793651733342",
+    "data/processed/paired_oracle.jsonl": "1990611db3df29f3d4207d9ec75f59859250619f0bdab9783965c2199d52ebe4",
+    "data/processed/structures.jsonl": "d1d264d6ecf971478f5e8937535ad6db62b8bf895e6304c9edd172873a432140"
+  },
+  "largest_split_group_structures": 158,
+  "merged_parent_components": 7,
+  "minimum_contact_A": 0.8071355307660414,
+  "original_parents": 365,
+  "parents_in_merged_components": 14,
+  "policy_version": "1",
+  "primitive_reduced_structures": 2,
+  "scf_convergence_independently_verified": false,
+  "scope": "Same reduced composition, <=2% volume/atom difference, exact primitive reduction then integer supercell matching or common superlattices at the least-common-multiple atom count; finite tolerances are a leakage screen, not proof of independence.",
+  "short_contact_flags": 0,
+  "software": {
+    "numpy": "2.4.2",
+    "pymatgen": "2026.10.24",
+    "pymatgen-core": "2026.10.16"
+  },
+  "split_groups": 358,
+  "splits_created": false,
+  "structures_reviewed": 2496,
+  "tight_match_pairs": 0
+}

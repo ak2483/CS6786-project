@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "force_review_threshold_eV_per_A": 20.0,
+  "contact_review_threshold_A": 0.5,
+  "primitive_tolerance_A": 0.00001,
+  "max_relative_volume_per_atom_difference": 0.02,
+  "near_matcher": {"ltol": 0.01, "stol": 0.03, "angle_tol": 1.0},
+  "tight_matcher": {"ltol": 0.00001, "stol": 0.0001, "angle_tol": 0.01},
+  "excluded_structure_ids": [],
+  "exclusion_rule": "No exclusions based solely on large forces or cross-fidelity differences. Exclude only documented invalid geometry, missing/nonfinite labels or verified source corruption; none established in the current audit.",
+  "grouping_rule": "Keep each entire parent together. Union parents connected by a geometry-only near-match; use connected components as indivisible split groups. Retain all records and original labels.",
+  "matching_notes": "Species-aware periodic matching allows atom permutations, translations, rotations, lattice-basis changes and integer supercell relations. Uniform volume scaling is disabled. stol is a fraction of (V/N)^(1/3), not Angstrom. Exact primitive reduction precedes matching. For noninteger primitive site-count ratios, enumerate both cells' Hermite normal form superlattices at their least-common-multiple atom count before matching. This finite-volume search is not an exhaustive search over arbitrary common supercells.",
+  "contact_notes": "The 0.5 Angstrom threshold triggers manual review only; minimum contacts include periodic images. It is not a chemistry-dependent validity cutoff."
+}

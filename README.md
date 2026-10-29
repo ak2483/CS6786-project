@@ -5,6 +5,11 @@ the proposed **2,496 unique PBE/r²SCAN pairs**, covering **365 parent materials
 across all 15 selected oxide systems. See [the audit report](reports/data_audit.md)
 and [per-system counts](reports/systems.csv).
 
+The ongoing [training data preparation plan](TRAINING_DATA_PLAN.md) records the
+next steps and concise curation notes. Step 1 retains all 2,496 structures and
+adds geometry-based split constraints: seven cross-parent near-match pairs join
+14 parents, giving **358 indivisible split groups** across the 365 parents.
+
 ## Shared benchmark
 
 The processed benchmark in [`data/processed/`](data/processed/) is included in
@@ -28,6 +33,7 @@ UV_CACHE_DIR=/tmp/cs6786-uv-cache uv venv .venv
 UV_CACHE_DIR=/tmp/cs6786-uv-cache uv pip install --python .venv/bin/python -r requirements-data.lock.txt
 .venv/bin/python scripts/download_data.py
 .venv/bin/python scripts/audit_data.py
+.venv/bin/python scripts/review_curation.py
 .venv/bin/python -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
@@ -56,6 +62,12 @@ the processed files; review those changes before committing them.
 - `reports/excluded_pairs.json`: failures among matched pairs (currently empty).
 - `reports/large_force_flags.json`: ten pairs exceeding the diagnostic threshold
   of 20 eV/Å, retained without alteration.
+- `data/curation_policy.json`: versioned review thresholds, matching tolerances
+  and exclusion/grouping rules.
+- `data/processed/curation_groups.json`: parent-to-group map for making splits;
+  incorporates both parent identity and the detected geometry matches.
+- `reports/curation_summary.json`, `reports/force_curation_review.json`,
+  `reports/cross_parent_geometry_matches.json`: reproducible step 1 results.
 
 Coordinates and cells use Å; forces use eV/Å; energies are total eV, without
 normalization or elemental offsets. The ColabFit PBE energies agree with the
@@ -67,12 +79,14 @@ No atom permutation or geometric alignment is silently applied to force arrays.
 ## Next milestone: grouped splits
 
 Construct the approximately 70/15/15 acquisition/validation/test split using
-`parent_id`, keeping every parent's configurations together. Check coverage of
+the groups in `data/processed/curation_groups.json`, keeping every parent's
+configurations and all detected cross-parent near matches together. Check coverage of
 all 15 systems, disjoint parent and structure IDs, and report actual proportions.
 Hf–O has only seven parents, and its largest parent accounts for 43/53 structures;
 exact per-system proportions are infeasible. Parent identity does not rule out
-similar polymorphs across different parents, so review structural similarity
-when defining the final benchmark protocol.
+similar polymorphs across different parents. The curation screen uses finite
+tolerances; its precise scope and remaining limitations are recorded in the
+training data plan.
 
 Then choose approximately 100 paired seed structures per acquisition repetition
 from the acquisition pool, using only geometry/provenance for selection. Expose
