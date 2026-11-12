@@ -1,0 +1,22 @@
+# Small training-subset check, not a generalization benchmark.
+data_root: .
+output: outputs/pilot
+run_id: run_0
+mode: pilot
+pilot_structures: 4
+member_seeds: [6786, 6787, 6788]
+threads: 2
+model:
+  num_features: 8
+  num_layers: 2
+  cutoff: 4.0
+  invariant_neurons: 16
+  dtype: float64
+training:
+  epochs: 150
+  batch_size: 8
+  learning_rate: 0.003
+  device: cpu
+  patience: null
+  energy_weight: 1.0
+  force_weight: 1.0
