@@ -17,7 +17,7 @@ import numpy as np
 from pymatgen.core import Structure
 from pymatgen.analysis.structure_matcher import StructureMatcher
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_jsonl(path):

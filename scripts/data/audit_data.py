@@ -1,6 +1,6 @@
 """Audit the proposed paired MatPES binary-oxide benchmark. No split or fitting.
 
-Run with .venv/bin/python scripts/audit_data.py from any working directory.
+Run with .venv/bin/python scripts/data/audit_data.py from any working directory.
 Labels in data/processed are the offline oracle, not a learner-facing dataset.
 """
 from collections import Counter, defaultdict
