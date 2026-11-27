@@ -71,7 +71,6 @@ def score_uncertainty(
     scored = []
     for start in range(0, len(ordered), batch_size):
         ids = ordered[start : start + batch_size]
-        # Explicitly drop labels even if labeled records were supplied.
         batch = [{key: rows[sid][key] for key in _GEOMETRY_KEYS} for sid in ids]
         pred = ensemble.predict(batch, batch_size=batch_size, compute_forces=quantity == "forces")
         if list(pred["structure_ids"]) != ids:
