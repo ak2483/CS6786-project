@@ -126,7 +126,7 @@ keeps held-out labels in the separate validation and test interfaces.
 `run_active_learning.py` runs the proposal baselines with matched settings:
 
 ```bash
-python scripts/training/run_active_learning.py \
+.venv/bin/python scripts/training/run_active_learning.py \
   --matrix \
   --run-id run_0 \
   --policy r2scan_uncertainty --policy random \
@@ -142,15 +142,21 @@ and writes `experiment_matrix.json` with final costs and output locations.
 Existing nonempty experiment directories are skipped, preventing accidental
 overwrite or duplicate label reveals.
 
-Use fewer epochs for a CPU smoke run. CPU smoke runs are useful for control-flow
-verification but are not evidence for the proposal's scientific comparison.
+Use the following one-epoch CPU commands for control-flow smoke runs. The
+uncertainty and random runs use separate output directories; smoke results are
+not evidence for the proposal's scientific comparison.
+
+```bash
+.venv/bin/python scripts/training/run_active_learning.py --config configs/pilot.yaml --policy r2scan_uncertainty --acquisition-seed 6786 --r2scan-cost 2 --budget 602 --batch-size 1 --rounds 1 --epochs 1 --device cpu --output outputs/active_learning_smoke_uncertainty
+.venv/bin/python scripts/training/run_active_learning.py --config configs/pilot.yaml --policy random --acquisition-seed 6786 --r2scan-cost 2 --budget 602 --batch-size 1 --rounds 1 --epochs 1 --device cpu --output outputs/active_learning_smoke_try1
+```
 
 ## Learning-curve summary and plots
 
 After experiments finish:
 
 ```bash
-python scripts/training/plot_active_learning.py \
+.venv/bin/python scripts/training/plot_active_learning.py \
   --input outputs/active_learning_matrix \
   --output outputs/active_learning_plots
 ```
