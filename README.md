@@ -63,7 +63,7 @@ command. See [experiment instructions](docs/active_learning.md).
 src/mfip/          reusable model, training, inference and selection code
 training_data.py   versioned benchmark views and retrospective label oracle
 configs/           shared experiment settings
-scripts/           data preparation, training/evaluation, and Slurm entry points
+scripts/           data preparation and training/evaluation entry points
 tutorials/         three guided notebooks
 data/altan_dataset_original/  original frozen course dataset
 data/altan_dataset_screened/  screened dataset used by current experiments

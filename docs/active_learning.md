@@ -2,7 +2,7 @@
 
 Edit `configs/active_learning.py` for dataset, initial seed, model, normalization,
 training, inference, costs, selection and schedules. Paths resolve relative to
-this checkout; no Expanse home directory is embedded in the Python entry points.
+this checkout.
 A new experiment needs a fresh output directory: existing results are never
 silently overwritten or resumed.
 
@@ -20,24 +20,6 @@ python scripts/training/run_active_learning.py --suite k100_r10 --experiment cfv
 one acquisition and K=2 in a separate output directory, with the configured
 full initial dataset/model/device. For a much smaller CPU model use the
 `train_ensemble.py --pilot` example instead.
-
-## Slurm on Expanse
-
-Activate your Python environment and submit from the repository root. Create
-the log directory before submission because Slurm opens log files before the
-script starts. Supply your allocation name; it is deliberately not hard-coded.
-
-```bash
-mkdir -p logs
-export MFIP_PYTHON="$(command -v python)"
-sbatch --account=YOUR_ALLOCATION scripts/slurm/active_learning.sbatch
-```
-
-The example uses one GPU, four CPUs and 32 GB per task, a 12-hour limit, and
-array indices 0–21 with at most four tasks running concurrently. Adjust resource
-limits/concurrency to your allocation. The three ensemble members share the
-task's GPU. Submission itself is never performed by the tutorials. Set any
-site-specific filesystem constraint required for your storage at submission.
 
 ## Outputs and round ordering
 

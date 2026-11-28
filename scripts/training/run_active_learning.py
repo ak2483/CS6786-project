@@ -37,7 +37,7 @@ def main(argv=None):
     selection.add_argument("--experiment", choices=list(settings.experiments))
     selection.add_argument("--index", type=int, choices=range(len(settings.experiments)))
     selection.add_argument("--task-index", type=int, choices=range(len(tasks)),
-                           help="Slurm array index across both schedules")
+                           help="Experiment task index across both schedules")
     parser.add_argument("--list", action="store_true", help="List all tasks, or filter by --suite")
     parser.add_argument("--check", action="store_true", help="Print settings without loading data or training")
     parser.add_argument("--smoke", action="store_true", help="Use 2 epochs, 1 acquisition, and K=2 in a separate directory")

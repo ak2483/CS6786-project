@@ -8,7 +8,6 @@ Run commands from the repository root after installing the local package.
 | `training/run_active_learning.py` | One of the 22 configured AL tasks; `--list` / `--check` are read-only |
 | `training/evaluate.py` | Validation/test evaluation of saved members and ensemble, no retraining |
 | `training/plot_active_learning.py` | Validation MAE versus cumulative cost from saved CSVs |
-| `slurm/active_learning.sbatch` | Expanse array template; see `docs/active_learning.md` |
 
 ## Original data pipeline
 

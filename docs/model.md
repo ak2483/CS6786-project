@@ -221,7 +221,7 @@ src/mfip/
 ├── inference.py
 └── contracts.py
 docs/                         # Configuration and integration reference
-tests/                        # CPU tests; no Slurm submission
+tests/                        # CPU tests
 ```
 
 With the training backend installed, run from the repository root:
