@@ -13,21 +13,23 @@ from training_data import Benchmark, LabelOracle, collate_records
 class FrozenDataChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with (ROOT / "data/processed/structures.jsonl").open() as stream:
+        with (ROOT / "data/altan_dataset_original/structures.jsonl").open() as stream:
             cls.rows = [json.loads(line) for line in stream]
-        cls.curation = read_json(ROOT / "data/processed/curation_groups.json")
-        cls.split = read_json(ROOT / "data/processed/split_manifest.json")
-        cls.seeds = read_json(ROOT / "data/processed/seed_manifest.json")
+        cls.curation = read_json(ROOT / "data/altan_dataset_original/curation_groups.json")
+        cls.split = read_json(ROOT / "data/altan_dataset_original/split_manifest.json")
+        cls.seeds = read_json(ROOT / "data/altan_dataset_original/seed_manifest.json")
 
     def test_frozen_split_has_no_parent_or_geometry_group_leakage(self):
         counts = validate_manifest(self.rows, self.curation, self.split)
         self.assertTrue(all(len(v) == 15 for v in counts.values()))
         self.assertEqual(sum(len(ids) for ids in self.split["splits"].values()), 2496)
-        matches = read_json(ROOT / "reports/cross_parent_geometry_matches.json")
-        for match in matches:
-            a, b = match["parent_ids"]
-            self.assertEqual(self.split["group_to_split"][self.curation["parent_to_group"][a]],
-                             self.split["group_to_split"][self.curation["parent_to_group"][b]])
+        # The persisted grouping decisions are sufficient; diagnostic reports
+        # are optional generated outputs and are absent in a fresh checkout.
+        for group in self.curation["merged_groups"]:
+            assigned = {self.curation["parent_to_group"][parent]
+                        for parent in group["parent_ids"]}
+            self.assertEqual(assigned, {group["group_id"]})
+            self.assertIn(group["group_id"], self.split["group_to_split"])
 
     def test_tampered_split_is_rejected(self):
         tampered = deepcopy(self.split)
@@ -63,14 +65,14 @@ class FrozenDataChecks(unittest.TestCase):
                          largest_remainder(len(rows), policy["ratios"]))
 
     def test_geometry_access_does_not_read_reference_labels(self):
-        benchmark = Benchmark(dataset_name="processed")
+        benchmark = Benchmark(dataset_name="altan_dataset_original")
         with patch.object(benchmark, "_labels", side_effect=AssertionError("Hidden labels read")):
             records = benchmark.geometries()
         self.assertEqual(len(records), 1747)
         self.assertTrue(all("labels" not in row and "energy" not in row for row in records))
 
     def test_oracle_cannot_query_held_out_structures(self):
-        benchmark = Benchmark(dataset_name="processed")
+        benchmark = Benchmark(dataset_name="altan_dataset_original")
         oracle = benchmark.make_oracle(initialize_seed=False)
         for split in ["validation", "test"]:
             with self.assertRaises(ValueError):
@@ -78,7 +80,7 @@ class FrozenDataChecks(unittest.TestCase):
         self.assertEqual(oracle.cumulative_cost, 0)
 
     def test_acquisition_only_loads_pool_label_store(self):
-        benchmark = Benchmark(dataset_name="processed")
+        benchmark = Benchmark(dataset_name="altan_dataset_original")
         original = benchmark._labels
         def guarded(partition):
             self.assertEqual(partition, "acquisition_pool")
@@ -89,9 +91,9 @@ class FrozenDataChecks(unittest.TestCase):
         self.assertEqual(oracle.revealed_label_count, 200)
 
     def test_partitioned_labels_equal_canonical_labels(self):
-        with (ROOT / "data/processed/paired_oracle.jsonl").open() as stream:
+        with (ROOT / "data/altan_dataset_original/paired_oracle.jsonl").open() as stream:
             canonical = {r["structure_id"]: r["labels"] for r in map(json.loads, stream)}
-        benchmark = Benchmark(dataset_name="processed")
+        benchmark = Benchmark(dataset_name="altan_dataset_original")
         for partition in ["acquisition_pool", "validation", "test"]:
             for sid, labels in benchmark._labels(partition).items():
                 self.assertEqual(labels, canonical[sid])

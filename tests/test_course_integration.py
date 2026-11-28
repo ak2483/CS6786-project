@@ -12,7 +12,7 @@ from _experiment import load_config
 
 class CourseIntegrationTests(unittest.TestCase):
     def test_versions_and_provenance(self):
-        for name, expected in [('processed',(1747,375,374)),
+        for name, expected in [('altan_dataset_original',(1747,375,374)),
                                ('altan_dataset_screened',(1745,374,367))]:
             benchmark = Benchmark(ROOT, dataset_name=name)
             self.assertEqual(tuple(len(benchmark.splits['splits'][s])
@@ -25,7 +25,7 @@ class CourseIntegrationTests(unittest.TestCase):
             self.assertEqual(restored.training_records(),oracle.training_records())
 
     def test_cannot_replay_state_across_dataset_versions(self):
-        before = Benchmark(ROOT,dataset_name='processed').make_oracle('run_0')
+        before = Benchmark(ROOT,dataset_name='altan_dataset_original').make_oracle('run_0')
         after = Benchmark(ROOT,dataset_name='altan_dataset_screened').make_oracle('run_0',initialize_seed=False)
         with self.assertRaises(ValueError):
             after.restore_state(before.state_dict())

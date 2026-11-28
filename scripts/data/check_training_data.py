@@ -12,7 +12,8 @@ from training_data import Benchmark, collate_records
 
 
 def main():
-    benchmark = Benchmark(ROOT, dataset_name="processed")
+    (ROOT / "reports").mkdir(parents=True, exist_ok=True)
+    benchmark = Benchmark(ROOT, dataset_name="altan_dataset_original")
     checks = []
     for run in benchmark.seeds["runs"]:
         for ratio in [2, 5, 10]:

@@ -3,7 +3,7 @@
 Learn an accurate r²SCAN potential-energy surface using PBE and r²SCAN labels,
 with cost-aware active learning on a paired MatPES binary-oxide dataset.
 This repository includes the MFIP package, frozen datasets, runnable examples,
-experiment configurations, and the course project's data-audit history.
+experiment configurations, and versioned data-provenance records.
 
 ## Installation
 
@@ -65,9 +65,9 @@ training_data.py   versioned benchmark views and retrospective label oracle
 configs/           shared experiment settings
 scripts/           data preparation, training/evaluation, and Slurm entry points
 tutorials/         three guided notebooks
-data/processed/    original frozen course dataset
+data/altan_dataset_original/  original frozen course dataset
 data/altan_dataset_screened/  screened dataset used by current experiments
-reports/           original audit evidence and integration validation record
+reports/           generated diagnostics (ignored by Git)
 docs/              package/workflow guides and historical project documents
 tests/             package and integration tests
 outputs/           generated models, metrics and plots (created on demand; ignored by Git)

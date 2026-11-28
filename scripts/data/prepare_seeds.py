@@ -41,9 +41,10 @@ def sample_seed(rows, curation, split, count, seed):
 
 
 def main():
-    paths = {"structures": ROOT / "data/processed/structures.jsonl",
-             "curation_groups": ROOT / "data/processed/curation_groups.json",
-             "split_manifest": ROOT / "data/processed/split_manifest.json",
+    (ROOT / "reports").mkdir(parents=True, exist_ok=True)
+    paths = {"structures": ROOT / "data/altan_dataset_original/structures.jsonl",
+             "curation_groups": ROOT / "data/altan_dataset_original/curation_groups.json",
+             "split_manifest": ROOT / "data/altan_dataset_original/split_manifest.json",
              "seed_policy": ROOT / "data/seed_policy.json"}
     with paths["structures"].open() as stream:
         rows = [json.loads(line) for line in stream]
@@ -67,7 +68,7 @@ def main():
             "initial_cost_by_r2scan_cost": {str(cost): len(selected) * (1 + cost) for cost in [2, 5, 10]}})
     manifest = {"policy_version": policy["version"], "input_sha256": {k: sha256(v) for k, v in paths.items()},
                 "runs": runs, "labels_read": False}
-    write_json(ROOT / "data/processed/seed_manifest.json", manifest)
+    write_json(ROOT / "data/altan_dataset_original/seed_manifest.json", manifest)
     write_json(ROOT / "reports/seed_summary.json", diagnostics)
     print(json.dumps(diagnostics, indent=2))
 

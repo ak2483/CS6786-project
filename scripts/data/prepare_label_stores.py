@@ -1,15 +1,21 @@
 """Partition canonical reference labels for separate acquisition/evaluation access."""
 import json
+from pathlib import Path
 
 from prepare_splits import ROOT, SPLITS, read_json, sha256, write_json
 
 
 def main():
-    processed = ROOT / "data/processed"
+    processed = ROOT / "data/altan_dataset_original"
     source = processed / "paired_oracle.jsonl"
     split_path = processed / "split_manifest.json"
     split = read_json(split_path)
-    expected = read_json(ROOT / "reports/curation_summary.json")["input_sha256"]["data/processed/paired_oracle.jsonl"]
+    summary = read_json(processed / "curation_summary.json")
+    hashes = [digest for name, digest in summary["input_sha256"].items()
+              if Path(name).name == "paired_oracle.jsonl"]
+    if len(hashes) != 1:
+        raise ValueError("Curation summary must identify one canonical oracle hash")
+    expected = hashes[0]
     if sha256(source) != expected:
         raise ValueError("Canonical labels changed since curation")
     with source.open() as stream:

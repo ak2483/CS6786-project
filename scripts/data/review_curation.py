@@ -134,9 +134,10 @@ def parent_groups(rows, matches):
 
 
 def main():
+    (ROOT / "reports").mkdir(parents=True, exist_ok=True)
     policy = json.loads((ROOT / "data/curation_policy.json").read_text())
-    structures_path = ROOT / "data/processed/structures.jsonl"
-    oracle_path = ROOT / "data/processed/paired_oracle.jsonl"
+    structures_path = ROOT / "data/altan_dataset_original/structures.jsonl"
+    oracle_path = ROOT / "data/altan_dataset_original/paired_oracle.jsonl"
     rows = load_jsonl(structures_path)
     oracle = load_jsonl(oracle_path)
     by_id = {r["structure_id"]: r for r in oracle}
@@ -204,7 +205,7 @@ def main():
         "structures_sha256": source_hashes[str(structures_path.relative_to(ROOT))],
         "parent_to_group": mapping, "merged_groups": merged,
         "excluded_structure_ids": policy["excluded_structure_ids"]}
-    write_json(ROOT / "data/processed/curation_groups.json", group_manifest)
+    write_json(ROOT / "data/altan_dataset_original/curation_groups.json", group_manifest)
     write_json(ROOT / "reports/force_curation_review.json", flagged)
     write_json(ROOT / "reports/short_contact_review.json", contacts)
     write_json(ROOT / "reports/cross_parent_geometry_matches.json", matches)
@@ -224,7 +225,7 @@ def main():
         "input_sha256": source_hashes,
         "scope": "Same reduced composition, <=2% volume/atom difference, exact primitive reduction then integer supercell matching or common superlattices at the least-common-multiple atom count; finite tolerances are a leakage screen, not proof of independence.",
         "scf_convergence_independently_verified": False, "splits_created": False}
-    write_json(ROOT / "reports/curation_summary.json", summary)
+    write_json(ROOT / "data/altan_dataset_original/curation_summary.json", summary)
     with (ROOT / "reports/curation_group_coverage.csv").open("w", newline="") as stream:
         fields = ["chemical_system", "structures", "parents", "split_groups", "largest_split_group"]
         writer = csv.DictWriter(stream, fields, lineterminator="\n")

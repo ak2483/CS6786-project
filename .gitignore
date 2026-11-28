@@ -13,3 +13,5 @@ dist/
 *.pt
 *.pth
 *.ckpt
+
+/reports/

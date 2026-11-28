@@ -162,18 +162,19 @@ def assign_groups(rows, curation, policy):
 
 
 def main():
+    (ROOT / "reports").mkdir(parents=True, exist_ok=True)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--regenerate", action="store_true", help="Explicitly replace a frozen split")
     args = parser.parse_args()
-    paths = {"structures": ROOT / "data/processed/structures.jsonl",
-             "curation_groups": ROOT / "data/processed/curation_groups.json",
+    paths = {"structures": ROOT / "data/altan_dataset_original/structures.jsonl",
+             "curation_groups": ROOT / "data/altan_dataset_original/curation_groups.json",
              "split_policy": ROOT / "data/split_policy.json"}
     curation, policy = read_json(paths["curation_groups"]), read_json(paths["split_policy"])
     if sha256(paths["structures"]) != curation["structures_sha256"]:
         raise ValueError("Curation groups belong to a different structure file")
     with paths["structures"].open() as stream:
         rows = [json.loads(line) for line in stream]
-    output = ROOT / "data/processed/split_manifest.json"
+    output = ROOT / "data/altan_dataset_original/split_manifest.json"
     if output.exists() and not args.regenerate:
         existing = read_json(output)
         if existing["input_sha256"] != {key: sha256(path) for key, path in paths.items()}:

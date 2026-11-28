@@ -66,11 +66,14 @@ class Benchmark:
                     raise ValueError("Structure/group assignment mismatch")
         if seen != self._rows.keys() - set(self.curation["excluded_structure_ids"]):
             raise ValueError("Split coverage is incomplete")
-        summary = self.dataset_dir / "curation_summary.json"
-        if not summary.is_file():
-            summary = self.root / "reports/curation_summary.json"
-        self._expected_oracle_hash = _json(summary)["input_sha256"][
-            "data/processed/paired_oracle.jsonl"]
+        summary = _json(self.dataset_dir / "curation_summary.json")
+        # Frozen metadata can retain the historical directory name; use the
+        # artifact name, not that historical path, to identify the checksum.
+        oracle_hashes = [digest for name, digest in summary["input_sha256"].items()
+                         if Path(name).name == "paired_oracle.jsonl"]
+        if len(oracle_hashes) != 1:
+            raise ValueError("Curation summary must identify one canonical oracle hash")
+        self._expected_oracle_hash = oracle_hashes[0]
         if (self._stores["split_manifest_sha256"] != _hash(self.dataset_dir / "split_manifest.json")
                 or self._stores["canonical_oracle_sha256"] != self._expected_oracle_hash):
             raise ValueError("Partitioned labels belong to a different benchmark or split")
@@ -80,9 +83,12 @@ class Benchmark:
 
     def _labels(self, split):
         store = self._stores["stores"][split]
-        # Altan stored paths relative to the original project in this manifest.
-        relative_path = Path(store["path"]).relative_to("data/processed")
-        path = self.dataset_dir / relative_path
+        # Resolve the label store inside the selected dataset version.
+        # The manifest's original prefix is provenance, not an on-disk root.
+        suffix = ("labels", f"{split}.jsonl")
+        if Path(store["path"]).parts[-2:] != suffix:
+            raise ValueError("Unexpected partitioned label-store path")
+        path = self.dataset_dir.joinpath(*suffix)
         if _hash(path) != store["sha256"]:
             raise ValueError("Partitioned reference labels changed")
         records = _jsonl(path)

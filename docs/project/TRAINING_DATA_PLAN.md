@@ -1,3 +1,5 @@
+> Historical plan. Diagnostic reports are now generated locally and ignored by Git.
+
 # Training data preparation plan
 
 ## Teammate handoff
@@ -81,10 +83,10 @@ decisions before comparing model performance.
   tolerances may still be related. These groups are leakage precautions, not
   proof of universal structural independence.
 - Rules: [`data/curation_policy.json`](data/curation_policy.json). Split input:
-  [`data/processed/curation_groups.json`](data/processed/curation_groups.json).
-  Detailed diagnostics: [`reports/curation_summary.json`](reports/curation_summary.json),
-  [`reports/force_curation_review.json`](reports/force_curation_review.json),
-  [`reports/cross_parent_geometry_matches.json`](reports/cross_parent_geometry_matches.json).
+  [`data/altan_dataset_original/curation_groups.json`](../../data/altan_dataset_original/curation_groups.json).
+  Detailed diagnostics: [`data/altan_dataset_original/curation_summary.json`](../../data/altan_dataset_original/curation_summary.json),
+  `reports/force_curation_review.json` (generated locally),
+  `reports/cross_parent_geometry_matches.json` (generated locally).
 - Reproduce: `.venv/bin/python scripts/review_curation.py`. **13 tests pass**,
   including periodic contacts, permuted/translated structures, supercells,
   displaced/species-mismatched structures and transitive parent grouping.
@@ -113,7 +115,7 @@ decisions before comparing model performance.
   Ca–O **69/36/9**, and Zn–O **109/18/35**. Hf–O's pool has one parent;
   Ca–O/Ga–O validation and In–O/Zn–O test each have one independent group.
   Report these limits alongside per-system errors. Full counts:
-  [`reports/split_coverage.csv`](reports/split_coverage.csv).
+  `reports/split_coverage.csv` (generated locally).
 - Initial runs **`run_0`/`run_1`/`run_2`**, random seeds **6786/6787/6788**:
   each contains **100 paired structures**, all 15 systems and **85 curation
   groups**. Within-system sampling uses distinct groups before reusing one.
@@ -134,7 +136,7 @@ decisions before comparing model performance.
 - **26 tests** and **nine end-to-end run/cost scenarios** pass, including
   held-out isolation, seed selection, exact label partitioning, budget accounting,
   state replay, force ordering and missing-label masks. See
-  [`reports/training_data_checks.json`](reports/training_data_checks.json).
+  `reports/training_data_checks.json` (generated locally).
   These checks do not train or validate an interatomic potential.
 - **Next:** select the model and periodic neighbor cutoff, connect the batch
   adapter, then overfit a small revealed subset and verify forces from energy

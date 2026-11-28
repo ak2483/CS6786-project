@@ -1,7 +1,7 @@
 """Audit the proposed paired MatPES binary-oxide benchmark. No split or fitting.
 
 Run with .venv/bin/python scripts/data/audit_data.py from any working directory.
-Labels in data/processed are the offline oracle, not a learner-facing dataset.
+Labels in data/altan_dataset_original are the offline oracle, not a learner-facing dataset.
 """
 from collections import Counter, defaultdict
 import csv
@@ -201,7 +201,7 @@ def main():
     print(f"Matched keys={len(common)}, valid unique pairs={len(paired)}", flush=True)
     original_verified = verify_original(pbe)
     print(f"Verified {original_verified} selected PBE records against original release", flush=True)
-    processed, reports = ROOT / "data/processed", ROOT / "reports"
+    processed, reports = ROOT / "data/altan_dataset_original", ROOT / "reports"
     processed.mkdir(exist_ok=True, parents=True)
     reports.mkdir(exist_ok=True, parents=True)
     write_jsonl(processed / "paired_oracle.jsonl", paired)
@@ -295,8 +295,8 @@ def main():
         "Hf–O is particularly imbalanced: one parent contains 43 of 53 structures (81%). Exact per-system 70/15/15 proportions are therefore impossible without splitting that parent. Preserve parent integrity and report the achieved proportions.",
         "No splits or initial seeds have been created, no normalization has been fitted, and no labels have been exposed through a learner API.", "",
         "## Outputs", "",
-        "`data/processed/structures.jsonl` contains geometry and provenance without labels.",
-        "`data/processed/paired_oracle.jsonl` contains both fidelities and is the offline label store. Do not pass it directly to an active-learning learner.",
+        "`data/altan_dataset_original/structures.jsonl` contains geometry and provenance without labels.",
+        "`data/altan_dataset_original/paired_oracle.jsonl` contains both fidelities and is the offline label store. Do not pass it directly to an active-learning learner.",
         "`reports/` contains per-system and per-parent inventories, unmatched records, exclusions, large-force flags and numeric summaries.",
         "Full-label descriptive summaries are curation diagnostics, not model-selection results. Freeze split rules before comparing model performance.", ""]
     (reports / "data_audit.md").write_text("\n".join(lines))
