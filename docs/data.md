@@ -38,12 +38,47 @@ through the oracle. Validation/test labels never enter acquisition or normalizat
 
 ## Reproducing the original preparation
 
-See [scripts/README.md](../scripts/README.md) for the original download, audit,
-split and seed commands. They write the original `data/altan_dataset_original` version;
-do not run them to regenerate the screened version. Raw source locations,
-revisions and curation rules remain in `scripts/data_preparation/configs/sources.lock.json` and the policy
-JSON files in the same `scripts/data_preparation/configs/` directory. Detailed force/contact diagnostics and coverage tables are generated
-under `reports/`, which is ignored by Git and is not needed to load either dataset.
+Run preparation commands from the repository root after installing the data
+extra:
+
+```bash
+python -m pip install -e '.[data]'
+```
+
+The inputs in `scripts/data_preparation/configs/` pin source revisions
+(`sources.lock.json`) and define curation, split, and initial-seed policies
+(`curation_policy.json`, `split_policy.json`, and `seed_policy.json`).
+
+| Script in `scripts/data_preparation/` | Purpose |
+|---|---|
+| `download_data.py` | Download pinned source files and verify their checksums |
+| `audit_data.py` | Audit structures, paired labels, duplicates, and composition |
+| `review_curation.py` | Review force/contact flags and group related parent structures |
+| `prepare_splits.py` | Prepare frozen group-disjoint pool/validation/test splits |
+| `prepare_seeds.py` | Select shared initial training structures without reading labels |
+| `prepare_label_stores.py` | Separate reference labels by split |
+| `check_training_data.py` | Check initial labels, oracle queries, replay, and batching without training |
+
+The original preparation sequence is:
+
+```bash
+python scripts/data_preparation/download_data.py
+python scripts/data_preparation/audit_data.py
+python scripts/data_preparation/review_curation.py
+python scripts/data_preparation/prepare_splits.py
+python scripts/data_preparation/prepare_seeds.py
+python scripts/data_preparation/prepare_label_stores.py
+python scripts/data_preparation/check_training_data.py
+```
+
+These commands prepare `data/altan_dataset_original/`; they do not regenerate
+`altan_dataset_screened`. Existing frozen datasets can be loaded directly without
+rerunning preparation. Review the policies and output locations before running
+writers against an existing dataset. Downloaded raw files and diagnostic reports
+are ignored by Git. Force/contact diagnostics and coverage tables are written to
+`reports/` on demand and are not required for training. The final check command
+validates the original dataset's oracle and cost invariants without training.
+
 The original audit found 2,496 paired structures across 15 oxide systems and
 365 parent materials, with ten large-force structures flagged but initially
 retained. The screened version removes ten structures. Persisted curation groups

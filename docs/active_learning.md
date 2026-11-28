@@ -6,7 +6,23 @@ this checkout.
 A new experiment needs a fresh output directory: existing results are never
 silently overwritten or resumed.
 
-## Train locally or in a GPU allocation
+## Train an initial ensemble
+
+Run commands from the repository root after installing the package. To train an
+ensemble on the configured initial labels without active-learning rounds:
+
+```bash
+python scripts/training/train_ensemble.py --output outputs/initial_ensemble
+```
+
+This uses `configs/active_learning.py`; pass `--config PATH` to use another
+configuration. For a small CPU check with two members and two epochs:
+
+```bash
+python scripts/training/train_ensemble.py --pilot --output outputs/initial_pilot
+```
+
+## Run active learning
 
 From the repository root:
 
