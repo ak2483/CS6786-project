@@ -1,5 +1,0 @@
-# Preserve hashes of frozen datasets and upstream reference resources.
-data/** -text
-src/mfip/resources/matpes/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
-*.sh text eol=lf
-*.sbatch text eol=lf

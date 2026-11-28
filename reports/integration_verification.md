@@ -23,5 +23,6 @@ Verified on 2026-11-28 against MFIP source commit
 
 The tiny smoke run checks interfaces and persistence, not scientific accuracy.
 The full 22 experiments were not repeated as part of repository integration.
-Generated checkpoints, executed notebook copies and smoke plots remain in ignored
-`outputs/` directories; they are not committed.
+Generated checkpoints, executed notebook copies and smoke plots were removed
+following review. Future runs recreate their output directories under ignored
+`outputs/`; these generated files are not committed.

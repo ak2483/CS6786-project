@@ -70,7 +70,7 @@ data/altan_dataset_screened/  screened dataset used by current experiments
 reports/           original audit evidence and integration validation record
 docs/              package/workflow guides and historical project documents
 tests/             package and integration tests
-outputs/           generated models, metrics and plots (ignored by Git)
+outputs/           generated models, metrics and plots (created on demand; ignored by Git)
 ```
 
 Both datasets are intentionally retained. The original contains 2,496 structures;
