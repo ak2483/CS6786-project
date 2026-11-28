@@ -1,5 +1,9 @@
 # Configuration reference
 
+For a runnable example with parameter meanings, supported choices, units, and
+selection guidance, start with the
+[annotated experiment configuration](../configs/active_learning.py).
+
 Values below describe the current implementation. See the linked source for
 validation rules. The APIs accept overrides and validate supported choices.
 Fields with `None` use Python `None`, not the string `"None"`.

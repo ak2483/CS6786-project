@@ -1,6 +1,6 @@
 # Running and analyzing active learning
 
-Edit `configs/active_learning.py` for dataset, initial seed, model, normalization,
+Edit the [annotated configuration](../configs/active_learning.py) for dataset, initial seed, model, normalization,
 training, inference, costs, selection and schedules. Paths resolve relative to
 this checkout.
 A new experiment needs a fresh output directory: existing results are never
