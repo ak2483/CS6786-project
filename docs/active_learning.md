@@ -95,7 +95,7 @@ statistical superiority; paired experiment repeats are needed for that claim.
 ## Previous entry points
 
 The former YAML configs and member-array scripts are replaced by the shared
-Python config and current package ensemble trainer. `train_model.py` is now a
-small alias of `train_ensemble.py`. Legacy reports are not silently interpreted
+Python config and current package ensemble trainer. Use `train_ensemble.py`
+for initial ensemble training. Legacy reports are not silently interpreted
 as the new output format. The previous source remains at the commit documented
 in the [project README](../README.md#development-and-checks).

@@ -83,7 +83,7 @@ included frozen datasets.
 
 ```bash
 python -m unittest discover -s tests -v
-python -m unittest discover -s scripts/data -p 'test_*.py' -v
+python -m unittest discover -s scripts/data_preparation -p 'test_*.py' -v
 ```
 
 The second command includes data-curation checks and needs the `data` extra.

@@ -8,7 +8,6 @@ Run commands from the repository root after installing the local package.
 | `training/run_active_learning.py` | One of the 22 configured AL tasks; `--list` / `--check` are read-only |
 | `training/evaluate.py` | Validation/test evaluation of saved members and ensemble, no retraining |
 | `training/plot_active_learning.py` | Validation MAE versus cumulative cost from saved CSVs |
-| `training/smoke_check.py` | Tiny real CPU AL integration check on a restricted oracle; not an experiment |
 | `slurm/active_learning.sbatch` | Expanse array template; see `docs/active_learning.md` |
 
 ## Original data pipeline
@@ -18,13 +17,13 @@ extra with `python -m pip install -e '.[data]'` first. Downloaded raw data are
 ignored by Git.
 
 ```bash
-python scripts/data/download_data.py --help
-python scripts/data/audit_data.py --help
-python scripts/data/review_curation.py --help
-python scripts/data/prepare_splits.py --help
-python scripts/data/prepare_seeds.py --help
-python scripts/data/prepare_label_stores.py --help
-python scripts/data/check_training_data.py
+python scripts/data_preparation/download_data.py --help
+python scripts/data_preparation/audit_data.py --help
+python scripts/data_preparation/review_curation.py --help
+python scripts/data_preparation/prepare_splits.py --help
+python scripts/data_preparation/prepare_seeds.py --help
+python scripts/data_preparation/prepare_label_stores.py --help
+python scripts/data_preparation/check_training_data.py
 ```
 
 Preparation scripts write `data/altan_dataset_original/` and ignored diagnostic reports; the last
