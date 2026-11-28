@@ -44,7 +44,11 @@ class Ensemble:
         directory.mkdir(parents=True, exist_ok=True)
         for model, name, info in zip(self.members, names, metadata, strict=True):
             save_member(model, directory / name, info)
-        (directory / "ensemble.json").write_text(
+        self._write_manifest(directory, names)
+
+    def _write_manifest(self, directory, names):
+        temporary = directory / "ensemble.json.tmp"
+        temporary.write_text(
             json.dumps(
                 {
                     "format": "mfip-ensemble-v1",
@@ -56,6 +60,54 @@ class Ensemble:
             )
             + "\n"
         )
+        temporary.replace(directory / "ensemble.json")
+
+    def extract_embeddings(self, geometries, batch_size=8):
+        """Mean-pool atomic backbone scalars, then concatenate members / sqrt(M).
+
+        Returns structure_ids [B] and embeddings [B, M * channels]. Member order
+        matches this ensemble. Uses prediction graph construction; labels, heads,
+        forces, PCA and per-vector normalization are not used.
+        """
+        from nequip.data import AtomicDataDict as K
+
+        if type(batch_size) is not int or batch_size < 1:
+            raise ValueError("batch_size must be a positive integer")
+        geometries = list(geometries)
+        ids = [r["structure_id"] for r in geometries]
+        if any(not isinstance(sid, str) or not sid for sid in ids) or len(set(ids)) != len(ids):
+            raise ValueError("Embedding structure IDs must be unique nonempty strings")
+        keys = ("structure_id", "nsites", "atomic_numbers", "positions", "cell", "pbc")
+        rows = [dict({key: row[key] for key in keys}, fidelity="pbe") for row in geometries]
+        if any(not isinstance(row["nsites"], (int, np.integer)) or row["nsites"] < 1 for row in rows):
+            raise ValueError("Each structure must have a positive atom count")
+        neighbor_cache = NeighborCache()
+        member_features = []
+        for model in self.members:
+            device = next(model.parameters()).device
+            width = model.backbone.irreps_out[K.NODE_FEATURES_KEY].dim
+            features = []
+            was_training = model.training
+            model.eval()
+            try:
+                for start in range(0, len(rows), batch_size):
+                    chunk = rows[start:start + batch_size]
+                    batch = prepare_batch(chunk, model.config, device, neighbor_cache=neighbor_cache)
+                    atomic = model.atomic_embeddings(batch["graph"])
+                    if atomic.shape != (sum(row["nsites"] for row in chunk), width):
+                        raise ValueError("Unexpected atomic embedding shape")
+                    pooled = atomic.new_zeros((len(chunk), width))
+                    pooled.index_add_(0, batch["graph"][K.BATCH_KEY], atomic)
+                    counts = atomic.new_tensor([row["nsites"] for row in chunk])
+                    pooled = pooled / counts[:, None]
+                    features.append(pooled.cpu().numpy())
+            finally:
+                model.train(was_training)
+            member_features.append(np.concatenate(features) if features else np.empty((0, width)))
+        embeddings = np.concatenate(member_features, axis=1) / np.sqrt(len(self.members))
+        if not np.isfinite(embeddings).all():
+            raise ValueError("Nonfinite backbone embeddings")
+        return {"structure_ids": np.asarray(ids, dtype=str), "embeddings": embeddings}
 
     def predict(self, geometries, batch_size=8, compute_forces=True):
         """Predict both fidelities without labels. Member order stays matched.

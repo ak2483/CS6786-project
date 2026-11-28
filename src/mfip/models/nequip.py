@@ -39,7 +39,7 @@ class MultiFidelityNequIP(nn.Module):
                 num_layers=c.num_layers,
                 num_features=c.num_features,
                 l_max=c.l_max,
-                parity=True,
+                parity=c.parity,
                 num_bessels=c.num_basis,
                 radial_mlp_depth=c.invariant_layers,
                 radial_mlp_width=c.invariant_neurons,
@@ -77,25 +77,39 @@ class MultiFidelityNequIP(nn.Module):
                         )
                     )
             norm = normalization or {
-                "offsets": np.zeros((2, len(c.species))).tolist(),
-                "energy_scale": [1.0, 1.0],
-                "force_scale": [1.0, 1.0],
+                "per_type_energy_shifts": np.zeros((2, len(c.species))).tolist(),
+                "per_type_energy_scales": np.ones((2, len(c.species))).tolist(),
+                "species": list(c.species), "fidelities": list(FIDELITIES),
+                "shift_method": "identity", "scale_method": "identity",
             }
+            if norm.get("species") != list(c.species) or norm.get("fidelities") != list(FIDELITIES):
+                raise ValueError("Normalization species and fidelity order must match the model")
             for key, shape in (
-                ("offsets", (2, len(c.species))),
-                ("energy_scale", (2,)),
-                ("force_scale", (2,)),
+                ("per_type_energy_shifts", (2, len(c.species))),
+                ("per_type_energy_scales", (2, len(c.species))),
             ):
                 values = np.asarray(norm[key])
                 if values.shape != shape or not np.isfinite(values).all():
                     raise ValueError("Invalid normalization: %s" % key)
-                if key != "offsets" and np.any(values <= 0):
+                if key == "per_type_energy_scales" and np.any(values <= 0):
                     raise ValueError("Normalization scales must be positive")
             self.normalization = copy.deepcopy(norm)
-            for key in ("offsets", "energy_scale", "force_scale"):
+            for key in ("per_type_energy_shifts", "per_type_energy_scales"):
                 self.register_buffer(key, torch.tensor(norm[key]))
         finally:
             torch.set_default_dtype(old_dtype)
+
+    def atomic_embeddings(self, graph):
+        """Return backbone scalar features [atoms, channels], without heads or forces.
+
+        Use eval mode for acquisition. The input graph is not mutated and no
+        parameter/position gradients are recorded. These are not head gradients.
+        """
+        irreps = self.backbone.irreps_out[K.NODE_FEATURES_KEY]
+        if any(ir.l != 0 or ir.p != 1 for _, ir in irreps):
+            raise ValueError("Backbone embeddings require invariant 0e channels")
+        with torch.no_grad():
+            return self.backbone(dict(graph))[K.NODE_FEATURES_KEY]
 
     def forward(self, graph, fidelity=None, compute_forces=True, create_graph=False):
         """Return E[B,2], F[A,2,3], or selected E[B], F[A,3].
@@ -116,7 +130,8 @@ class MultiFidelityNequIP(nn.Module):
                 [head(dict(features))[K.PER_ATOM_ENERGY_KEY].flatten() for head in self.heads],
                 dim=1,
             )
-            atomic = atomic * self.energy_scale + self.offsets[:, atom_types].T
+            atomic = (atomic * self.per_type_energy_scales[:, atom_types].T
+                      + self.per_type_energy_shifts[:, atom_types].T)
             energies = pos.new_zeros((n_graphs, 2)).index_add(0, atom_batch, atomic)
             # Guarantees a differentiable zero force for isolated atoms.
             energies = energies + 0.0 * pos.sum()

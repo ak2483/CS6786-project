@@ -1,0 +1,11 @@
+{
+  "excluded_structures": 10,
+  "input_sha256": {
+    "data/processed/paired_oracle.jsonl": "da57484a04cd7dba95ef4eb7a96e4ffc791c628238f4a0b712254287e9cc84fa",
+    "data/processed/structures.jsonl": "01ec7483ece1bca26310e7f40345faf94d0b6a48550e5b9cdcf0e88e59e57fee"
+  },
+  "retained_structures": 2486,
+  "scf_convergence_independently_verified": false,
+  "scope": "Original curation groups retained; see screening_summary.json for offline thresholds.",
+  "structures_reviewed": 2496
+}

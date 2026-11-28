@@ -63,14 +63,14 @@ class FrozenDataChecks(unittest.TestCase):
                          largest_remainder(len(rows), policy["ratios"]))
 
     def test_geometry_access_does_not_read_reference_labels(self):
-        benchmark = Benchmark()
+        benchmark = Benchmark(dataset_name="processed")
         with patch.object(benchmark, "_labels", side_effect=AssertionError("Hidden labels read")):
             records = benchmark.geometries()
         self.assertEqual(len(records), 1747)
         self.assertTrue(all("labels" not in row and "energy" not in row for row in records))
 
     def test_oracle_cannot_query_held_out_structures(self):
-        benchmark = Benchmark()
+        benchmark = Benchmark(dataset_name="processed")
         oracle = benchmark.make_oracle(initialize_seed=False)
         for split in ["validation", "test"]:
             with self.assertRaises(ValueError):
@@ -78,7 +78,7 @@ class FrozenDataChecks(unittest.TestCase):
         self.assertEqual(oracle.cumulative_cost, 0)
 
     def test_acquisition_only_loads_pool_label_store(self):
-        benchmark = Benchmark()
+        benchmark = Benchmark(dataset_name="processed")
         original = benchmark._labels
         def guarded(partition):
             self.assertEqual(partition, "acquisition_pool")
@@ -91,7 +91,7 @@ class FrozenDataChecks(unittest.TestCase):
     def test_partitioned_labels_equal_canonical_labels(self):
         with (ROOT / "data/processed/paired_oracle.jsonl").open() as stream:
             canonical = {r["structure_id"]: r["labels"] for r in map(json.loads, stream)}
-        benchmark = Benchmark()
+        benchmark = Benchmark(dataset_name="processed")
         for partition in ["acquisition_pool", "validation", "test"]:
             for sid, labels in benchmark._labels(partition).items():
                 self.assertEqual(labels, canonical[sid])
@@ -119,7 +119,7 @@ class OracleAndBatchChecks(unittest.TestCase):
         self.assertEqual(oracle.cumulative_cost, 6)
 
     def test_invalid_or_overbudget_batches_are_atomic(self):
-        oracle = LabelOracle(self.rows, self.labels, budget=5)
+        oracle = LabelOracle(self.rows, self.labels, r2scan_cost=5, budget=5)
         for queries in [[("a", "pbe"), ("outside_pool", "pbe")],
                         [("a", "pbe"), ("a", "r2scan")], [("a", "unknown")]]:
             with self.assertRaises(ValueError):
@@ -128,28 +128,28 @@ class OracleAndBatchChecks(unittest.TestCase):
             self.assertEqual(oracle.revealed_label_count, 0)
 
     def test_duplicate_batch_entries_are_not_double_charged(self):
-        oracle = LabelOracle(self.rows, self.labels)
+        oracle = LabelOracle(self.rows, self.labels, r2scan_cost=5)
         records = oracle.query_batch([("a", "pbe"), ("a", "pbe")])
         self.assertEqual(len(records), 2)
         self.assertEqual(oracle.cumulative_cost, 1)
 
     def test_ledger_roundtrip_and_tamper_detection(self):
-        oracle = LabelOracle(self.rows, self.labels)
+        oracle = LabelOracle(self.rows, self.labels, r2scan_cost=5)
         oracle.query_batch([("a", "pbe"), ("a", "r2scan")])
         state = oracle.state_dict()
-        restored = LabelOracle(self.rows, self.labels)
+        restored = LabelOracle(self.rows, self.labels, r2scan_cost=5)
         restored.restore_state(state)
         self.assertEqual(restored.training_records(), oracle.training_records())
         self.assertEqual(restored.state_dict(), state)
         tampered = deepcopy(state)
         tampered["cumulative_cost"] += 1
-        fresh = LabelOracle(self.rows, self.labels)
+        fresh = LabelOracle(self.rows, self.labels, r2scan_cost=5)
         with self.assertRaises(ValueError):
             fresh.restore_state(tampered)
         self.assertEqual(fresh.revealed_label_count, 0)
 
     def test_batch_preserves_force_order_and_masks_missing_labels(self):
-        oracle = LabelOracle(self.rows, self.labels)
+        oracle = LabelOracle(self.rows, self.labels, r2scan_cost=5)
         observed = oracle.query("a", "pbe")
         unlabeled = dict(self.rows[0], fidelity="r2scan")
         batch = collate_records([observed, unlabeled])

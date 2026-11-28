@@ -13,6 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
+from mfip.active_learning.costs import CostModel
+
 ROOT = Path(__file__).resolve().parent
 FIDELITIES = ("pbe", "r2scan")
 
@@ -31,19 +33,21 @@ def _jsonl(path):
 
 
 class Benchmark:
-    def __init__(self, root=ROOT):
+    def __init__(self, root=ROOT, *, dataset_name="altan_dataset_screened"):
         self.root = Path(root)
-        processed = self.root / "data/processed"
-        self.splits = _json(processed / "split_manifest.json")
-        self.curation = _json(processed / "curation_groups.json")
-        self.seeds = _json(processed / "seed_manifest.json")
-        self._stores = _json(processed / "label_store_manifest.json")
-        self._rows = {r["structure_id"]: r for r in _jsonl(processed / "structures.jsonl")}
-        for key, path in [("structures", processed / "structures.jsonl"),
-                          ("curation_groups", processed / "curation_groups.json")]:
+        self.dataset_dir = self.root / "data" / dataset_name
+        if not (self.dataset_dir / "paired_oracle.jsonl").is_file():
+            raise FileNotFoundError(f"Dataset missing: {self.dataset_dir}. See docs/data.md for the versioned datasets included in this repository.")
+        self.splits = _json(self.dataset_dir / "split_manifest.json")
+        self.curation = _json(self.dataset_dir / "curation_groups.json")
+        self.seeds = _json(self.dataset_dir / "seed_manifest.json")
+        self._stores = _json(self.dataset_dir / "label_store_manifest.json")
+        self._rows = {r["structure_id"]: r for r in _jsonl(self.dataset_dir / "structures.jsonl")}
+        for key, path in [("structures", self.dataset_dir / "structures.jsonl"),
+                          ("curation_groups", self.dataset_dir / "curation_groups.json")]:
             if _hash(path) != self.splits["input_sha256"][key]:
                 raise ValueError(f"Frozen split input changed: {key}")
-        if _hash(processed / "split_manifest.json") != self.seeds["input_sha256"]["split_manifest"]:
+        if _hash(self.dataset_dir / "split_manifest.json") != self.seeds["input_sha256"]["split_manifest"]:
             raise ValueError("Seed manifest belongs to a different split")
         seen, parent_splits, group_splits = set(), {}, {}
         for split, ids in self.splits["splits"].items():
@@ -62,9 +66,12 @@ class Benchmark:
                     raise ValueError("Structure/group assignment mismatch")
         if seen != self._rows.keys() - set(self.curation["excluded_structure_ids"]):
             raise ValueError("Split coverage is incomplete")
-        self._expected_oracle_hash = _json(self.root / "reports/curation_summary.json")["input_sha256"][
+        summary = self.dataset_dir / "curation_summary.json"
+        if not summary.is_file():
+            summary = self.root / "reports/curation_summary.json"
+        self._expected_oracle_hash = _json(summary)["input_sha256"][
             "data/processed/paired_oracle.jsonl"]
-        if (self._stores["split_manifest_sha256"] != _hash(processed / "split_manifest.json")
+        if (self._stores["split_manifest_sha256"] != _hash(self.dataset_dir / "split_manifest.json")
                 or self._stores["canonical_oracle_sha256"] != self._expected_oracle_hash):
             raise ValueError("Partitioned labels belong to a different benchmark or split")
 
@@ -73,7 +80,9 @@ class Benchmark:
 
     def _labels(self, split):
         store = self._stores["stores"][split]
-        path = self.root / store["path"]
+        # Altan stored paths relative to the original project in this manifest.
+        relative_path = Path(store["path"]).relative_to("data/processed")
+        path = self.dataset_dir / relative_path
         if _hash(path) != store["sha256"]:
             raise ValueError("Partitioned reference labels changed")
         records = _jsonl(path)
@@ -82,7 +91,7 @@ class Benchmark:
             raise ValueError("Partitioned labels do not match the frozen split")
         return labels
 
-    def make_oracle(self, run_id="run_0", r2scan_cost=5, budget=None, initialize_seed=True):
+    def make_oracle(self, run_id="run_0", r2scan_cost=None, budget=None, initialize_seed=True, *, cost_model=None):
         runs = [run for run in self.seeds["runs"] if run["run_id"] == run_id]
         if len(runs) != 1:
             raise ValueError(f"Unknown or duplicated run: {run_id}")
@@ -90,10 +99,10 @@ class Benchmark:
         rows = self.geometries("acquisition_pool")
         labels = self._labels("acquisition_pool")
         pool_labels = {r["structure_id"]: labels[r["structure_id"]] for r in rows}
-        oracle = LabelOracle(rows, pool_labels, r2scan_cost=r2scan_cost, budget=budget,
+        oracle = LabelOracle(rows, pool_labels, r2scan_cost=r2scan_cost, budget=budget, cost_model=cost_model,
             context={"run_id": run_id,
-                     "split_manifest_sha256": _hash(self.root / "data/processed/split_manifest.json"),
-                     "seed_manifest_sha256": _hash(self.root / "data/processed/seed_manifest.json")})
+                     "split_manifest_sha256": _hash(self.dataset_dir / "split_manifest.json"),
+                     "seed_manifest_sha256": _hash(self.dataset_dir / "seed_manifest.json")})
         if initialize_seed:
             oracle.query_batch([(sid, f) for sid in run["structure_ids"] for f in run["initial_fidelities"]])
         return oracle
@@ -114,14 +123,22 @@ class Benchmark:
 
 
 class LabelOracle:
-    def __init__(self, geometries, labels, r2scan_cost=5, budget=None, context=None):
-        if not math.isfinite(r2scan_cost) or r2scan_cost <= 0:
-            raise ValueError("r2SCAN cost must be finite and positive")
+    def __init__(self, geometries, labels, r2scan_cost=None, budget=None, context=None, *, cost_model=None):
+        if cost_model is not None and r2scan_cost is not None:
+            raise ValueError("Pass cost_model or legacy r2scan_cost, not both")
+        if cost_model is None:
+            cost_model = (CostModel() if r2scan_cost is None else
+                          CostModel(method="fidelity_only", r2scan_cost=r2scan_cost))
+        if not isinstance(cost_model, CostModel):
+            raise TypeError("cost_model must be a CostModel")
         if budget is not None and (not math.isfinite(budget) or budget < 0):
             raise ValueError("Budget must be finite and nonnegative")
         self._rows = {r["structure_id"]: deepcopy(r) for r in geometries}
         self._labels = {sid: deepcopy(labels[sid]) for sid in self._rows}
-        self._costs = {"pbe": 1, "r2scan": r2scan_cost}
+        self._cost_model = cost_model
+        # Geometry-only cost cache; the same frozen model is exposed for scoring.
+        self._query_costs = {(sid, f): cost_model(row, f)
+                             for sid, row in self._rows.items() for f in FIDELITIES}
         self._budget = budget
         self._revealed = set()
         self._ledger = []
@@ -130,6 +147,18 @@ class LabelOracle:
         self._fingerprints = {
             "pool_geometry": hashlib.sha256(json.dumps(self._rows, sort_keys=True, allow_nan=False).encode()).hexdigest(),
             "pool_labels": hashlib.sha256(json.dumps(self._labels, sort_keys=True, allow_nan=False).encode()).hexdigest()}
+
+    @property
+    def cost_model(self):
+        return self._cost_model
+
+    @property
+    def remaining_budget(self):
+        return None if self._budget is None else max(0.0, self._budget - self._cost)
+
+    def query_cost(self, structure_id, fidelity):
+        """Nominal cost of a new query; repeated revealed queries are not charged."""
+        return self._query_costs[(structure_id, fidelity)]
 
     @property
     def cumulative_cost(self):
@@ -165,11 +194,11 @@ class LabelOracle:
                 if not math.isfinite(data["energy"]) or forces.shape != (self._rows[sid]["nsites"], 3) or not np.isfinite(forces).all():
                     raise ValueError("Queried labels are incomplete or nonfinite")
                 new.append(key)
-        additional_cost = sum(self._costs[f] for _, f in new)
+        additional_cost = sum(self._query_costs[key] for key in new)
         if self._budget is not None and self._cost + additional_cost > self._budget:
             raise ValueError("Batch exceeds the cumulative labeling budget")
         for sid, fidelity in new:
-            cost = self._costs[fidelity]
+            cost = self._query_costs[(sid, fidelity)]
             self._cost += cost
             self._revealed.add((sid, fidelity))
             self._ledger.append({"sequence": len(self._ledger), "structure_id": sid,
@@ -188,7 +217,7 @@ class LabelOracle:
 
     def state_dict(self):
         """Serializable reveal history; contains no hidden energies or forces."""
-        return {"costs": dict(self._costs), "budget": self._budget,
+        return {"cost_model": self.cost_model.to_dict(), "budget": self._budget,
                 "cumulative_cost": self._cost, "ledger": deepcopy(self._ledger),
                 "input_sha256": dict(self._fingerprints), "context": deepcopy(self._context)}
 
@@ -197,14 +226,14 @@ class LabelOracle:
 
     def restore_state(self, state):
         """Replay a saved history into a new, empty oracle with the same costs."""
-        if (self._revealed or state["costs"] != self._costs or state["budget"] != self._budget
+        if (self._revealed or state.get("cost_model") != self.cost_model.to_dict() or state["budget"] != self._budget
                 or state["input_sha256"] != self._fingerprints or state["context"] != self._context):
             raise ValueError("Restore requires an empty oracle with identical cost settings")
         queries = [(e["structure_id"], e["fidelity"]) for e in state["ledger"]]
         # Replay into a separate instance first, so invalid state cannot partly
         # mutate the target oracle.
         candidate = LabelOracle(self.geometries(), self._labels,
-                                self._costs["r2scan"], self._budget, context=self._context)
+                                budget=self._budget, context=self._context, cost_model=self.cost_model)
         candidate.query_batch(queries)
         if candidate.state_dict() != state:
             raise ValueError("Saved cost ledger is inconsistent")

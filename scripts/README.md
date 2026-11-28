@@ -1,12 +1,33 @@
-# Script entry points
+# Repository scripts
 
-- `data/`: teammate data download, audit, curation, split/seed, label-store tools,
-  and their tests. Root resolution was adjusted for this extra directory level;
-  data-processing algorithms are unchanged.
-- `training/`: added model/ensemble training, evaluation, and benchmark wiring.
-- `slurm/`: added Expanse submission scripts.
+Run commands from the repository root after installing the local package.
 
-The model library is in `src/mfip/`; benchmark data remain in `data/`.
-The original root README and training data plan are preserved as supplied;
-replace their `scripts/<data-tool>.py` paths with `scripts/data/<data-tool>.py`.
-Start with [README_model.md](../README_model.md).
+| Script | Purpose |
+|---|---|
+| `training/train_ensemble.py` | Initial ensemble; `--pilot` runs a tiny CPU check |
+| `training/run_active_learning.py` | One of the 22 configured AL tasks; `--list` / `--check` are read-only |
+| `training/evaluate.py` | Validation/test evaluation of saved members and ensemble, no retraining |
+| `training/plot_active_learning.py` | Validation MAE versus cumulative cost from saved CSVs |
+| `training/smoke_check.py` | Tiny real CPU AL integration check on a restricted oracle; not an experiment |
+| `slurm/active_learning.sbatch` | Expanse array template; see `docs/active_learning.md` |
+
+## Original data pipeline
+
+These scripts retain the original course data preparation. Install
+`requirements-data.txt` first. Downloaded raw data are ignored by Git.
+
+```bash
+python scripts/data/download_data.py --help
+python scripts/data/audit_data.py --help
+python scripts/data/review_curation.py --help
+python scripts/data/prepare_splits.py --help
+python scripts/data/prepare_seeds.py --help
+python scripts/data/prepare_label_stores.py --help
+python scripts/data/check_training_data.py
+```
+
+Preparation scripts write `data/processed/` and original audit reports; the last
+command rechecks that original dataset's oracle/cost invariants. They do not
+regenerate `altan_dataset_screened`. Both versions and their intended use are
+described in `docs/data.md`. Review script options before overwriting a frozen
+dataset or report.

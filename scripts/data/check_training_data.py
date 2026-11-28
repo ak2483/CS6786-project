@@ -12,7 +12,7 @@ from training_data import Benchmark, collate_records
 
 
 def main():
-    benchmark = Benchmark(ROOT)
+    benchmark = Benchmark(ROOT, dataset_name="processed")
     checks = []
     for run in benchmark.seeds["runs"]:
         for ratio in [2, 5, 10]:
@@ -57,7 +57,7 @@ def main():
                 "atom_and_force_order_preserved": True, "missing_label_masks_verified": True})
     summary = {"checks": checks, "test_labels_read": False, "validation_labels_read": False,
                "normalization_fitted": False, "model_trained": False,
-               "pending": "Connect the model, build periodic neighbor graphs and check force gradients with a small training run."}
+               "pending": "This audit covers original data and oracle semantics; model smoke checks are separate."}
     path = ROOT / "reports/training_data_checks.json"
     path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
     print(f"Passed {len(checks)} run/cost scenarios; results: {path}")

@@ -5,8 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cs6786-mfip"
 version = "0.1.0"
-description = "Multi-fidelity NequIP potentials and independent ensembles for CS6786"
+description = "Multi-fidelity NequIP potentials and independent ensembles for energy and force prediction"
 requires-python = ">=3.13,<3.14"
+
+dependencies = ["numpy>=2", "ase>=3.29"]
+
+[project.optional-dependencies]
+nequip = ["nequip==0.19.1", "torch>=2.2", "PyYAML>=6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+mfip = ["resources/matpes/*.json", "resources/matpes/LICENSE"]
