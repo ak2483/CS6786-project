@@ -61,7 +61,7 @@ command. See [experiment instructions](docs/active_learning.md).
 
 ```text
 src/mfip/          reusable model, training, inference and selection code
-training_data.py   versioned benchmark views and retrospective label oracle
+data/interface.py  versioned benchmark views and retrospective label oracle
 configs/           shared experiment settings
 scripts/           data preparation and training/evaluation entry points
 tutorials/         three guided notebooks

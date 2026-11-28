@@ -17,7 +17,7 @@ def load_config(path=ROOT / "configs/active_learning.py"):
     return settings
 
 def prepare_training(settings, *, pilot=False):
-    from training_data import Benchmark
+    from data.interface import Benchmark
     from mfip import ModelConfig
     from mfip.data.neighbors import NeighborCache
     benchmark = Benchmark(settings.data_root, dataset_name=settings.dataset_name)

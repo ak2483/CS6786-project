@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT/'scripts/training'))
-from training_data import Benchmark
+from data.interface import Benchmark
 from _experiment import load_config
 
 

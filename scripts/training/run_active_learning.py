@@ -10,7 +10,7 @@ import sys
 TRAINING_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(TRAINING_ROOT))
 
-from training_data import Benchmark
+from data.interface import Benchmark
 from mfip import ModelConfig
 from mfip.data.neighbors import NeighborCache
 from mfip.active_learning import run_active_learning

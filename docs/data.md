@@ -20,11 +20,16 @@ contains the per-structure screening measurements. Original labels, splits,
 seeds and the required curation summary remain under `data/altan_dataset_original/`.
 
 ```python
-from training_data import Benchmark
+from data.interface import Benchmark
 benchmark = Benchmark(dataset_name="altan_dataset_screened")
 # Original version, for reproducing the original data audits:
 original = Benchmark(dataset_name="altan_dataset_original")
 ```
+
+The reader and offline oracle live in `data/interface.py`. The two frozen datasets
+are installed alongside this interface, so `Benchmark()` also works outside the
+checkout's working directory. For external data, `Benchmark(root=PATH)` expects
+`PATH/data/<dataset_name>/` with the same files and manifests.
 
 Each version contains geometry and paired-label JSONL files, separate label
 stores for each split, and split/seed/curation manifests. The adapter checks

@@ -7,7 +7,7 @@ import numpy as np
 
 from prepare_seeds import sample_seed
 from prepare_splits import ROOT, assign_groups, largest_remainder, read_json, validate_manifest
-from training_data import Benchmark, LabelOracle, collate_records
+from data.interface import Benchmark, LabelOracle, collate_records
 
 
 class FrozenDataChecks(unittest.TestCase):

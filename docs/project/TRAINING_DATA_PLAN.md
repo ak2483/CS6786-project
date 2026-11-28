@@ -7,7 +7,7 @@
 **Data preparation is complete.** The frozen split, three seed runs, label stores,
 oracle and NumPy batch adapter are ready. Start with the
 [README usage example](README.md#use-the-training-data) and use `Benchmark` in
-`training_data.py` to access them.
+`data/interface.py` to access them.
 
 **Next:** connect the chosen model, build periodic neighbor graphs, then train on
 a small revealed batch and check that predicted forces equal negative energy gradients.
@@ -124,7 +124,7 @@ decisions before comparing model performance.
 - A seed reveals **200 structure–fidelity labels**. With PBE cost 1 and r²SCAN
   cost 2/5/10, initial costs are **300/600/1,100**. Include that seed cost in every
   policy's budget; r²SCAN-only refers to subsequent acquisitions.
-- `training_data.py` loads only the acquisition label partition for its oracle.
+- `data/interface.py` loads only the acquisition label partition for its oracle.
   Held-out queries are rejected, batches reveal atomically, repeat queries are
   free, and the serialized ledger supports verified replay. Validation and final
   test references have separate driver methods. Partitioned labels exactly

@@ -33,7 +33,7 @@ def evaluate_run(run, *, dataset='altan_dataset_screened', data_root=ROOT,
                  split='validation', device='cpu', batch_size=8, all_rounds=False):
     from mfip import load_run
     from mfip.training import evaluate_ensemble
-    from training_data import Benchmark
+    from data.interface import Benchmark
     benchmark = Benchmark(data_root, dataset_name=dataset)
     records = benchmark.validation_records() if split == 'validation' else benchmark.final_test_records()
     run = Path(run)

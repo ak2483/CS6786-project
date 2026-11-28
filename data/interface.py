@@ -15,7 +15,7 @@ import numpy as np
 
 from mfip.active_learning.costs import CostModel
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 FIDELITIES = ("pbe", "r2scan")
 
 

@@ -27,8 +27,24 @@ data = [
     "scipy==1.18.1",
 ]
 
+[tool.setuptools.package-dir]
+mfip = "src/mfip"
+data = "data"
+
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src", "."]
+include = ["mfip", "mfip.*", "data"]
+namespaces = false
 
 [tool.setuptools.package-data]
 mfip = ["resources/matpes/*.json", "resources/matpes/LICENSE"]
+# Include the two frozen course datasets with their installed data interface.
+data = [
+    "altan_dataset_original/*.json",
+    "altan_dataset_original/*.jsonl",
+    "altan_dataset_original/labels/*.jsonl",
+    "altan_dataset_screened/*.json",
+    "altan_dataset_screened/*.jsonl",
+    "altan_dataset_screened/*.csv",
+    "altan_dataset_screened/labels/*.jsonl",
+]
