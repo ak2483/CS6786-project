@@ -15,6 +15,10 @@ These scripts retain the original course data preparation. Install the `data`
 extra with `python -m pip install -e '.[data]'` first. Downloaded raw data are
 ignored by Git.
 
+The four inputs in `scripts/data_preparation/configs/` pin source versions and
+define curation, split, and initial-seed policies. Prepared datasets remain in
+`data/`; moving these configurations does not change existing data or manifests.
+
 ```bash
 python scripts/data_preparation/download_data.py --help
 python scripts/data_preparation/audit_data.py --help

@@ -160,7 +160,7 @@ def distribution(values):
 
 
 def main():
-    lock = json.loads((ROOT / "data/sources.lock.json").read_text())
+    lock = json.loads((ROOT / "scripts/data_preparation/configs/sources.lock.json").read_text())
     for source in lock["sources"]:
         verify(source)
     print("Input checksums verified", flush=True)
@@ -280,7 +280,7 @@ def main():
     for r in by_system:
         lines.append(f"| {r['chemical_system']} | {r['pbe_records']} | {r['r2scan_records']} | {r['valid_pairs']} | {r['parents']} | {r['formulas']} | {r['min_atoms']}–{r['max_atoms']} | {r['largest_parent']} |")
     lines += ["", "## Checks and interpretation", "",
-        "Sources are pinned by commit, byte count and SHA-256 in `data/sources.lock.json`.",
+        "Sources are pinned by commit, byte count and SHA-256 in `scripts/data_preparation/configs/sources.lock.json`.",
         "Pairs require equal normalized source IDs and structure hashes; ordered species, cell, Cartesian positions and periodicity are checked independently.",
         "Both fidelity labels must contain finite total energies and N×3 forces, with matching full provenance.",
         f"All {original_verified:,} selected PBE records additionally match original MatPES provenance, geometry, forces and energies within the documented rounding tolerance.",

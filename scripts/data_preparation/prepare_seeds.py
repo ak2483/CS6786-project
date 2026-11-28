@@ -45,7 +45,7 @@ def main():
     paths = {"structures": ROOT / "data/altan_dataset_original/structures.jsonl",
              "curation_groups": ROOT / "data/altan_dataset_original/curation_groups.json",
              "split_manifest": ROOT / "data/altan_dataset_original/split_manifest.json",
-             "seed_policy": ROOT / "data/seed_policy.json"}
+             "seed_policy": ROOT / "scripts/data_preparation/configs/seed_policy.json"}
     with paths["structures"].open() as stream:
         rows = [json.loads(line) for line in stream]
     curation, split = read_json(paths["curation_groups"]), read_json(paths["split_manifest"])

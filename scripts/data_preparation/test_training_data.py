@@ -59,7 +59,7 @@ class FrozenDataChecks(unittest.TestCase):
                 mapping[parent] = parent
                 rows.extend({"structure_id": f"{parent}_{j}", "parent_id": parent,
                              "chemical_system": system} for j in range(size))
-        policy = read_json(ROOT / "data/split_policy.json")
+        policy = read_json(ROOT / "scripts/data_preparation/configs/split_policy.json")
         manifest, _ = assign_groups(rows, {"excluded_structure_ids": [], "parent_to_group": mapping}, policy)
         self.assertEqual({s: len(ids) for s, ids in manifest["splits"].items()},
                          largest_remainder(len(rows), policy["ratios"]))

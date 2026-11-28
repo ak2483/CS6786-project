@@ -82,7 +82,7 @@ decisions before comparing model performance.
   common cells are not searched. Structures outside the stated volume and fit
   tolerances may still be related. These groups are leakage precautions, not
   proof of universal structural independence.
-- Rules: [`data/curation_policy.json`](data/curation_policy.json). Split input:
+- Rules: [`scripts/data_preparation/configs/curation_policy.json`](../../scripts/data_preparation/configs/curation_policy.json). Split input:
   [`data/altan_dataset_original/curation_groups.json`](../../data/altan_dataset_original/curation_groups.json).
   Detailed diagnostics: [`data/altan_dataset_original/curation_summary.json`](../../data/altan_dataset_original/curation_summary.json),
   `reports/force_curation_review.json` (generated locally),

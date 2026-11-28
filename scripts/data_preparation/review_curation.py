@@ -1,7 +1,7 @@
 """Review force outliers and derive geometry-only split grouping constraints.
 
 Does not edit the audited benchmark, exclude records, fit normalization, or make
-evaluation splits. The policy is frozen in data/curation_policy.json.
+evaluation splits. The policy is frozen in scripts/data_preparation/configs/curation_policy.json.
 """
 from collections import Counter, defaultdict
 import csv
@@ -135,7 +135,7 @@ def parent_groups(rows, matches):
 
 def main():
     (ROOT / "reports").mkdir(parents=True, exist_ok=True)
-    policy = json.loads((ROOT / "data/curation_policy.json").read_text())
+    policy = json.loads((ROOT / "scripts/data_preparation/configs/curation_policy.json").read_text())
     structures_path = ROOT / "data/altan_dataset_original/structures.jsonl"
     oracle_path = ROOT / "data/altan_dataset_original/paired_oracle.jsonl"
     rows = load_jsonl(structures_path)
@@ -200,7 +200,7 @@ def main():
     mapping, merged = parent_groups(rows, matches)
     group_counts = Counter(mapping[r["parent_id"]] for r in rows)
     source_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-                     for p in [structures_path, oracle_path, ROOT / "data/curation_policy.json"]}
+                     for p in [structures_path, oracle_path, ROOT / "scripts/data_preparation/configs/curation_policy.json"]}
     group_manifest = {"policy_version": policy["version"],
         "structures_sha256": source_hashes[str(structures_path.relative_to(ROOT))],
         "parent_to_group": mapping, "merged_groups": merged,

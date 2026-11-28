@@ -168,7 +168,7 @@ def main():
     args = parser.parse_args()
     paths = {"structures": ROOT / "data/altan_dataset_original/structures.jsonl",
              "curation_groups": ROOT / "data/altan_dataset_original/curation_groups.json",
-             "split_policy": ROOT / "data/split_policy.json"}
+             "split_policy": ROOT / "scripts/data_preparation/configs/split_policy.json"}
     curation, policy = read_json(paths["curation_groups"]), read_json(paths["split_policy"])
     if sha256(paths["structures"]) != curation["structures_sha256"]:
         raise ValueError("Curation groups belong to a different structure file")

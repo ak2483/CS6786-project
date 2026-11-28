@@ -27,7 +27,7 @@ def verify(source):
 
 
 def main():
-    lock = json.loads((ROOT / "data/sources.lock.json").read_text())
+    lock = json.loads((ROOT / "scripts/data_preparation/configs/sources.lock.json").read_text())
     env = dict(os.environ, HF_HOME=str(ROOT / "data/raw/.hf"))
     for source in lock["sources"]:
         subprocess.run(

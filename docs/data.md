@@ -41,8 +41,8 @@ through the oracle. Validation/test labels never enter acquisition or normalizat
 See [scripts/README.md](../scripts/README.md) for the original download, audit,
 split and seed commands. They write the original `data/altan_dataset_original` version;
 do not run them to regenerate the screened version. Raw source locations,
-revisions and curation rules remain in `data/sources.lock.json` and the policy
-JSON files. Detailed force/contact diagnostics and coverage tables are generated
+revisions and curation rules remain in `scripts/data_preparation/configs/sources.lock.json` and the policy
+JSON files in the same `scripts/data_preparation/configs/` directory. Detailed force/contact diagnostics and coverage tables are generated
 under `reports/`, which is ignored by Git and is not needed to load either dataset.
 The original audit found 2,496 paired structures across 15 oxide systems and
 365 parent materials, with ten large-force structures flagged but initially
