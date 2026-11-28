@@ -13,8 +13,9 @@ Run commands from the repository root after installing the local package.
 
 ## Original data pipeline
 
-These scripts retain the original course data preparation. Install
-`requirements-data.txt` first. Downloaded raw data are ignored by Git.
+These scripts retain the original course data preparation. Install the `data`
+extra with `python -m pip install -e '.[data]'` first. Downloaded raw data are
+ignored by Git.
 
 ```bash
 python scripts/data/download_data.py --help

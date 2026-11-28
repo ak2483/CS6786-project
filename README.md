@@ -5,18 +5,25 @@ with cost-aware active learning on a paired MatPES binary-oxide dataset.
 This repository includes the MFIP package, frozen datasets, runnable examples,
 experiment configurations, and the course project's data-audit history.
 
-## Start here
+## Installation
 
 Use Python 3.13 in a dedicated environment. Install from this repository root:
 
 ```bash
-python -m pip install -r requirements.txt
+# Training, notebooks and plotting
+python -m pip install -e '.[nequip,experiments]'
+
+# Alternatively, also include raw-data preparation and audit tools:
+# python -m pip install -e '.[nequip,experiments,data]'
+
+# Optional small CPU check:
 python scripts/training/train_ensemble.py --pilot --output outputs/pilot
 ```
 
 The pilot trains two small CPU members for two epochs. For GPU training,
 install a PyTorch build compatible with your CUDA environment before installing
-the requirements. Nothing is downloaded from the private MFIP repository.
+the package. All dependencies are declared in `pyproject.toml`. Nothing is
+downloaded from the private MFIP repository.
 To install only the training package: `python -m pip install -e '.[nequip]'`.
 
 | Task | Entry point |
@@ -69,7 +76,7 @@ outputs/           generated models, metrics and plots (ignored by Git)
 Both datasets are intentionally retained. The original contains 2,496 structures;
 the screened version contains 2,486. Current examples select the screened
 version explicitly. Raw MatPES download/curation requires the additional
-dependencies in `requirements-data.txt`; it is not needed to train on the
+`data` optional dependency group; it is not needed to train on the
 included frozen datasets.
 
 ## Development and checks
@@ -79,10 +86,12 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s scripts/data -p 'test_*.py' -v
 ```
 
-The second command includes data-curation checks and needs
-`requirements-data.txt`. Use a branch and PR for course-repository changes.
-Package development primarily happens in the independent MFIP repository;
-this checkout contains a copied snapshot that teammates can also edit.
-[MFIP_SOURCE.md](MFIP_SOURCE.md) records the source commit and synchronization
-rules. The original active-learning workflow by tab-h (course PR #2) is credited
-in the adapted loop. Previous versions remain available in Git history.
+The second command includes data-curation checks and needs the `data` extra.
+Use a branch and PR for course-repository changes.
+Package development primarily happens in [dxz222/mfip](https://github.com/dxz222/mfip).
+This checkout copies `src/mfip/` from commit
+`545282486eb09caa3b3ba168bed0fecf0e08fa22`; teammates can edit it here without
+access to that private repository. Before copying a newer version, reconcile any
+course-side changes and update this source commit. The original active-learning
+workflow by tab-h (course PR #2) is credited in the adapted loop. Previous code
+and environment lock files remain available in Git history.
