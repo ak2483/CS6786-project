@@ -5,8 +5,46 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cs6786-mfip"
 version = "0.1.0"
-description = "Multi-fidelity NequIP potentials and independent ensembles for CS6786"
+description = "Multi-fidelity NequIP potentials and independent ensembles for energy and force prediction"
 requires-python = ">=3.13,<3.14"
 
+dependencies = ["numpy>=2", "ase>=3.29"]
+
+[project.optional-dependencies]
+nequip = ["nequip==0.19.1", "torch>=2.2", "PyYAML>=6"]
+experiments = [
+    "matplotlib>=3.9",
+    "pandas>=2.2",
+    "jupyterlab>=4",
+    "ipykernel>=6",
+]
+# NumPy is already a base dependency. These tools support the original data pipeline.
+data = [
+    "pyarrow==23.0.1",
+    "huggingface-hub==1.13.0",
+    "click==8.3.1",
+    "pymatgen==2026.10.24",
+    "scipy==1.18.1",
+]
+
+[tool.setuptools.package-dir]
+mfip = "src/mfip"
+data = "data"
+
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src", "."]
+include = ["mfip", "mfip.*", "data"]
+namespaces = false
+
+[tool.setuptools.package-data]
+mfip = ["resources/matpes/*.json", "resources/matpes/LICENSE"]
+# Include the two frozen course datasets with their installed data interface.
+data = [
+    "altan_dataset_original/*.json",
+    "altan_dataset_original/*.jsonl",
+    "altan_dataset_original/labels/*.jsonl",
+    "altan_dataset_screened/*.json",
+    "altan_dataset_screened/*.jsonl",
+    "altan_dataset_screened/*.csv",
+    "altan_dataset_screened/labels/*.jsonl",
+]

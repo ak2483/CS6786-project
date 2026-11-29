@@ -6,26 +6,35 @@ from ..data.records import FIDELITIES, collate_records
 from .losses import loss_and_metrics
 
 
-def evaluate(model, batches, energy_weight=1.0, force_weight=1.0):
+def evaluate(model, batches, energy_weight=1.0, force_weight=1.0, *,
+             loss_type="mse", huber_delta_energy=0.15, huber_delta_force=0.20):
     """Aggregate masked losses independently of evaluation batch boundaries."""
     model.eval()
     energy_sum, force_sum, energy_count, force_count = 0.0, 0.0, 0, 0
+    energy_mse_sum = force_mse_sum = 0.0
+    energy_abs_sum = force_abs_sum = 0.0
     n_records = 0
     totals, counts = {}, {}
     for batch in batches:
         loss, metrics = loss_and_metrics(
-            model, batch, energy_weight=energy_weight, force_weight=force_weight
+            model, batch, energy_weight=energy_weight, force_weight=force_weight,
+            loss_type=loss_type, huber_delta_energy=huber_delta_energy,
+            huber_delta_force=huber_delta_force,
         )
         y = batch["labels"]
         n = len(batch["structure_ids"])
         energy_sum += metrics["energy_loss"] * metrics["energy_count"]
-        force_sum += metrics["force_loss"] * metrics["force_count"]
+        force_sum += metrics["force_loss"] * metrics["force_component_count"]
+        energy_mse_sum += metrics["energy_mse"] * metrics["energy_count"]
+        force_mse_sum += metrics["force_mse"] * metrics["force_component_count"]
         energy_count += metrics["energy_count"]
-        force_count += metrics["force_count"]
+        force_count += metrics["force_component_count"]
+        energy_abs_sum += metrics.get("total_energy_mae_eV", 0.0) * metrics["energy_count"]
+        force_abs_sum += metrics.get("force_mae_eV_A", 0.0) * metrics["force_component_count"]
         n_records += n
         for i, name in enumerate(FIDELITIES):
             for suffix, count in [
-                ("_energy_mae_meV_atom", int((y["energy_mask"] & (y["fidelity"] == i)).sum())),
+                ("_energy_mae_eV_atom", int((y["energy_mask"] & (y["fidelity"] == i)).sum())),
                 (
                     "_force_mae_eV_A",
                     int((y["force_mask"] & (y["fidelity"][y["atom_batch"]] == i)).sum()) * 3,
@@ -37,16 +46,28 @@ def evaluate(model, batches, energy_weight=1.0, force_weight=1.0):
                     counts[key] = counts.get(key, 0) + count
     if not n_records:
         raise ValueError("Empty evaluation data")
-    total_loss = energy_weight * energy_sum / max(energy_count, 1) + force_weight * force_sum / max(
-        force_count, 1
-    )
-    return dict({"loss": total_loss}, **{k: totals[k] / counts[k] for k in totals})
+    energy_loss = energy_sum / max(energy_count, 1)
+    force_loss = force_sum / max(force_count, 1)
+    total_loss = (energy_weight * energy_loss + force_weight * force_loss) / (energy_weight + force_weight)
+    result = {k: totals[k] / counts[k] for k in totals}
+    terms = []
+    if energy_count:
+        result["total_energy_mae_eV"] = energy_abs_sum / energy_count
+        terms.append(result["total_energy_mae_eV"])
+    if force_count:
+        result["force_mae_eV_A"] = force_abs_sum / force_count
+        terms.append(result["force_mae_eV_A"])
+    result.update(loss=total_loss, weighted_mae=sum(terms) / len(terms),
+                  energy_loss=energy_loss, force_loss=force_loss,
+                  energy_mse=energy_mse_sum / max(energy_count, 1),
+                  force_mse=force_mse_sum / max(force_count, 1))
+    return result
 
 
 def evaluate_ensemble(ensemble, records, batch_size=8):
     """Physical MAE/RMSE of the ensemble mean on supplied, possibly partial labels.
 
-    Energy errors are per atom (meV/atom); force errors average labeled Cartesian
+    Energy errors are per atom (eV/atom); force errors average labeled Cartesian
     components (eV/angstrom). Predict in chunks to bound memory usage.
     """
     if not records or batch_size < 1:
@@ -62,10 +83,9 @@ def evaluate_ensemble(ensemble, records, batch_size=8):
             force_mask = labels["force_mask"] & (labels["fidelity"][labels["atom_batch"]] == i)
             errors = {}
             if energy_mask.any():
-                errors["energy_meV_atom"] = (
+                errors["energy_eV_atom"] = (
                     (pred["energy_mean"][energy_mask, i] - labels["energy"][energy_mask])
                     / sizes[energy_mask]
-                    * 1000.0
                 )
             if force_mask.any():
                 errors["force_eV_A"] = (

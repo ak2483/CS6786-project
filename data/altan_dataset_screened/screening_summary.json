@@ -1,0 +1,74 @@
+{
+  "checked_at_utc": "2026-11-28T07:22:28.967736+00:00",
+  "export_sha256": {
+    "curation_groups.json": "779bb1a188c8e2527c72f2536d518e0f03b39f1cd2856d9844022d6bfb543388",
+    "curation_summary.json": "9da777f8a3ef5a2fd16d505d823dcdb70caa3213e10269b95a76b9ee09edbf50",
+    "label_store_manifest.json": "d8b15cf5f6565f57085f4abb4b8efdb77b6acfd66b4b68a556972a6778c35d50",
+    "labels/acquisition_pool.jsonl": "cbf36f91c1e31cc8db24f816b0cca8723748b7722cf7248bfbd4939ed4d2b25e",
+    "labels/test.jsonl": "36de195efe07362b39e8ba2fa864aeaa82ad0cb1bc305c75445484e14adb7f86",
+    "labels/validation.jsonl": "e1235cd8cc6029e2d3c12a5d1c82fb43e7849983b2717e67ed05a4472b42b275",
+    "paired_oracle.jsonl": "da57484a04cd7dba95ef4eb7a96e4ffc791c628238f4a0b712254287e9cc84fa",
+    "seed_manifest.json": "8da623989f16e38c6e202199d70e93530df1a540c5808c2d87925b2b53f16427",
+    "split_manifest.json": "3d1513ee398f917e390861122131b59d639d478036c4f84939a1a9694f5c9d6e",
+    "structures.jsonl": "01ec7483ece1bca26310e7f40345faf94d0b6a48550e5b9cdcf0e88e59e57fee"
+  },
+  "exported_this_run": true,
+  "flags": {
+    "invalid_record": 0,
+    "large_force": 10,
+    "positive_cohesive_energy": 1,
+    "short_contact": 0
+  },
+  "isolated_atom_reference_sha256": {
+    "pbe": "00a1d6a9a8530b7bbb38907e75cd6554a173c31b67cae5621d52da9667a4a8fa",
+    "r2scan": "523d0bee09926390e81cb6a894665b334ce9d4d4e45ff427901dac3f4a345fa0"
+  },
+  "rule": "Exclude both fidelities if any criterion fails; invalid records always fail.",
+  "scf_convergence_independently_verified": false,
+  "seed_counts": {
+    "run_0": {
+      "after": 100,
+      "before": 100
+    },
+    "run_1": {
+      "after": 99,
+      "before": 100
+    },
+    "run_2": {
+      "after": 100,
+      "before": 100
+    }
+  },
+  "source_directory": "/expanse/lustre/projects/crl199/dxz2019/course/cs6786/data_preparation/altan_dataset",
+  "source_sha256": {
+    "curation_groups.json": "d588744a15cb066121818c44756c4c5e1b40f6e3ff24d95e8e1f4b6bec04fc91",
+    "curation_summary.json": "42118a0d1fb9461fc6905bc934c55cb255d53d884864a6e328df64fb366fb146",
+    "label_store_manifest.json": "21d363e82357fa8f5aad98fe52dd2f8d6fc2fce370d714592f3e9622f6e9cf3b",
+    "paired_oracle.jsonl": "1990611db3df29f3d4207d9ec75f59859250619f0bdab9783965c2199d52ebe4",
+    "seed_manifest.json": "0a6e7151ffb1e4cf21ca99546b9ee6af7dd3c5a00450c4202115fb0d66a93bf8",
+    "split_manifest.json": "1eed19be4d8a00cd44bed3b8e174c5a796c91c809941bbc587108d1d42037b18",
+    "structures.jsonl": "d1d264d6ecf971478f5e8937535ad6db62b8bf895e6304c9edd172873a432140"
+  },
+  "split_counts": {
+    "acquisition_pool": {
+      "after": 1745,
+      "before": 1747
+    },
+    "test": {
+      "after": 367,
+      "before": 374
+    },
+    "validation": {
+      "after": 374,
+      "before": 375
+    }
+  },
+  "status": "exported",
+  "structures_after_preview": 2486,
+  "structures_before": 2496,
+  "thresholds": {
+    "max_cohesive_energy_eV_atom": 0.0,
+    "max_force_eV_A": 20.0,
+    "min_distance_ratio": 0.6
+  }
+}

@@ -1,10 +1,26 @@
-"""Public API for multi-fidelity NequIP potentials and ensembles."""
+"""Multi-fidelity interatomic potentials and ensemble training."""
+
+from importlib import import_module
 
 from .data.records import FIDELITIES
-from .models import Ensemble, ModelConfig, MultiFidelityNequIP, load_member, save_member
-from .runs import LoadedRun, load_run
-from .training import evaluate, train_ensemble, train_member
-from .training.config import TrainingConfig, resolve_device
+
+_MODULES = {
+    "ModelConfig": ".models", "Ensemble": ".models", "MultiFidelityNequIP": ".models",
+    "save_member": ".models", "load_member": ".models",
+    "LoadedRun": ".runs", "load_run": ".runs",
+    "InferenceConfig": ".inference",
+    "TrainingConfig": ".training", "resolve_device": ".training",
+    "evaluate": ".training", "train_ensemble": ".training", "train_member": ".training",
+}
+
+
+def __getattr__(name):
+    if name not in _MODULES:
+        raise AttributeError(name)
+    value = getattr(import_module(_MODULES[name], __name__), name)
+    globals()[name] = value
+    return value
+
 
 __all__ = [
     "ModelConfig",
@@ -17,6 +33,7 @@ __all__ = [
     "save_member",
     "load_member",
     "TrainingConfig",
+    "InferenceConfig",
     "resolve_device",
     "LoadedRun",
     "load_run",

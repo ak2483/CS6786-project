@@ -1,6 +1,0 @@
-numpy==2.4.2
-pyarrow==23.0.1
-huggingface-hub==1.13.0
-click==8.3.1
-pymatgen==2026.10.24
-scipy==1.18.1

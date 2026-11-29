@@ -1,103 +1,31 @@
-"""Aggregate active-learning reports and plot validation MAE versus cost."""
-
+"""Plot validation MAE against the cost of labels used for each fit."""
 import argparse
-import json
-from collections import defaultdict
 from pathlib import Path
 
-import numpy as np
-import matplotlib.pyplot as plt
-
-
-def load_experiments(root):
-    root = Path(root)
-    rows = []
-    for report_path in sorted(root.glob("**/active_learning_report.json")):
-        report = json.loads(report_path.read_text())
-        config = report["config"]
-        summary_path = report_path.parent / "experiment_summary.json"
-        summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
-        policy = config.get("policy", summary.get("policy", "unknown"))
-        r2scan_cost = summary.get("r2scan_cost")
-        acquisition_seed = config.get("acquisition_seed", summary.get("acquisition_seed"))
-        run_id = summary.get("run_id")
-        for row in report["rounds"]:
-            metrics = row["validation_metrics"]
-            rows.append({
-                "policy": policy,
-                "r2scan_cost": r2scan_cost,
-                "acquisition_seed": acquisition_seed,
-                "run_id": run_id,
-                "round": row["round"],
-                "cost": row["cumulative_cost"],
-                "training_records": row["training_record_count"],
-                **{key: value["mae"] for key, value in metrics.items()},
-            })
-    return rows
-
-
-def aggregate(rows):
-    groups = defaultdict(list)
-    for row in rows:
-        groups[(row["policy"], row["r2scan_cost"], row["round"])].append(row)
-    metrics = [
-        "pbe_energy_meV_atom", "r2scan_energy_meV_atom",
-        "pbe_force_eV_A", "r2scan_force_eV_A",
-    ]
-    result = []
-    for (policy, r2scan_cost, round_index), group in sorted(groups.items(), key=lambda item: item[0]):
-        costs = np.array([row["cost"] for row in group], dtype=float)
-        entry = {
-            "policy": policy,
-            "r2scan_cost": r2scan_cost,
-            "round": round_index,
-            "cost_mean": float(costs.mean()),
-            "run_count": len(group),
-        }
-        for metric in metrics:
-            values = np.array([row[metric] for row in group], dtype=float)
-            entry[metric + "_mean"] = float(values.mean())
-            entry[metric + "_std"] = float(values.std(ddof=1)) if len(values) > 1 else 0.0
-        result.append(entry)
-    return result
-
+def plot_runs(runs, fidelity='r2scan'):
+    import pandas as pd
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 2, figsize=(11,4), constrained_layout=True)
+    for run in map(Path, runs):
+        rows = pd.read_csv(run/'metrics.csv').sort_values('round')
+        for axis, metric, title, unit in zip(axes,
+                [f'{fidelity}_energy_eV_atom_mae', f'{fidelity}_force_eV_A_mae'],
+                ['Energy','Forces'], ['eV/atom','eV/Å']):
+            axis.plot(rows.cumulative_cost, rows[metric], 'o-', label=run.name)
+            axis.set(xlabel='Cumulative labeling cost (arb. units)', ylabel=f'MAE ({unit})', title=title)
+            axis.grid(alpha=.2)
+    axes[0].legend(fontsize=8)
+    fig.suptitle(f'{fidelity} validation · ensemble mean · single run per strategy')
+    return fig
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument('runs', nargs='+', type=Path)
+    parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--fidelity', choices=['pbe','r2scan'], default='r2scan')
     args = parser.parse_args()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    plot_runs(args.runs,args.fidelity).savefig(args.output, dpi=180)
 
-    rows = load_experiments(args.input)
-    if not rows:
-        raise FileNotFoundError("No active_learning_report.json files found")
-    summary = aggregate(rows)
-    args.output.mkdir(parents=True, exist_ok=True)
-    (args.output / "learning_curve_summary.json").write_text(
-        json.dumps({"runs": rows, "aggregate": summary}, indent=2) + "\n"
-    )
-
-    for r2scan_cost in sorted({row["r2scan_cost"] for row in summary if row["r2scan_cost"] is not None}):
-        fig, axes = plt.subplots(1, 2, figsize=(11, 4), layout="constrained")
-        for policy in sorted({row["policy"] for row in summary}):
-            subset = [row for row in summary if row["policy"] == policy and row["r2scan_cost"] == r2scan_cost]
-            if not subset:
-                continue
-            costs = np.array([row["cost_mean"] for row in subset])
-            for ax, metric, title in (
-                (axes[0], "r2scan_energy_meV_atom", "r2SCAN energy MAE"),
-                (axes[1], "r2scan_force_eV_A", "r2SCAN force MAE"),
-            ):
-                mean = np.array([row[metric + "_mean"] for row in subset])
-                std = np.array([row[metric + "_std"] for row in subset])
-                ax.plot(costs, mean, marker="o", label=policy)
-                ax.fill_between(costs, mean - std, mean + std, alpha=0.15)
-                ax.set(title=title, xlabel="Cumulative cost", ylabel="MAE")
-        axes[0].legend(frameon=False)
-        fig.suptitle(f"r2SCAN cost = {r2scan_cost:g}")
-        fig.savefig(args.output / f"learning_curves_cost-{r2scan_cost:g}.png", dpi=180)
-        plt.close(fig)
-
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

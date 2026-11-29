@@ -5,16 +5,19 @@ from dataclasses import dataclass
 
 @dataclass
 class ModelConfig:
-    species: tuple = (3, 8, 11, 12, 13, 14, 19, 20, 22, 30, 31, 32, 40, 49, 50, 72)
-    cutoff: float = 4.0
+    # Atom types and backbone defaults follow the run_0 PBE reference experiment.
+    species: tuple = (13, 20, 31, 32, 72, 49, 19, 3, 12, 11, 8, 14, 50, 22, 30, 40)
+    cutoff: float = 5.0
     num_layers: int = 3
-    num_features: int = 16
+    num_features: int = 32
     l_max: int = 1
     num_basis: int = 8
     invariant_layers: int = 2
-    invariant_neurons: int = 32
-    avg_num_neighbors: float = 16.0
-    dtype: str = "float64"
+    invariant_neurons: int = 64
+    # Mean neighbor count in the reference training split at 5 angstrom.
+    avg_num_neighbors: float = 38.187961985216475
+    dtype: str = "float32"
+    parity: bool = False
 
     def __post_init__(self):
         self.species = tuple(self.species)

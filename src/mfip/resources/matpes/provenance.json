@@ -1,0 +1,19 @@
+{
+  "source": "materialyze/matpes",
+  "revision": "feaa12ed5843542055e44a8e5b29ee990df6c296",
+  "retrieved": "2026-11-27",
+  "units": "eV",
+  "license": "BSD-3-Clause",
+  "files": [
+    {
+      "filename": "MatPES-PBE-atoms.json",
+      "url": "https://huggingface.co/datasets/materialyze/matpes/resolve/feaa12ed5843542055e44a8e5b29ee990df6c296/MatPES-PBE-atoms.json",
+      "sha256": "00a1d6a9a8530b7bbb38907e75cd6554a173c31b67cae5621d52da9667a4a8fa"
+    },
+    {
+      "filename": "MatPES-R2SCAN-atoms.json",
+      "url": "https://huggingface.co/datasets/materialyze/matpes/resolve/feaa12ed5843542055e44a8e5b29ee990df6c296/MatPES-R2SCAN-atoms.json",
+      "sha256": "523d0bee09926390e81cb6a894665b334ce9d4d4e45ff427901dac3f4a345fa0"
+    }
+  ]
+}
