@@ -142,9 +142,11 @@ def _select(ensemble, geometries, records, eligible, oracle, selection, inferenc
         selected, trace = select_lcmd(
             scores, selection.k,
             pool_embeddings=subset([row['structure_id'] for row in geometries]),
-            training_embeddings=subset(sorted({row['structure_id'] for row in records})),
+            training_embeddings=(subset(sorted({row['structure_id'] for row in records}))
+                                 if selection.lcmd_center_mode == 'training_and_batch' else None),
             weight_clusters=selection.weight_clusters,
             weight_points=selection.weight_points, return_trace=True)
+        details['lcmd_center_mode'] = selection.lcmd_center_mode
         details['trace'] = trace
     return [item.query for item in selected], {item.query: item for item in selected}, details
 

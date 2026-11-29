@@ -89,6 +89,7 @@ Fields with `None` use Python `None`, not the string `"None"`.
 | `hf_fidelity` | `'r2scan'` | Target fidelity for CFVR. |
 | `k` | `50` | Queries per batch, with distinct structures within the batch; the loop requires K ≥ 1. |
 | `batch_method` | `'weighted_lcmd'` | `independent` or `weighted_lcmd`; random requires independent. |
+| `lcmd_center_mode` | `'batch_only'` | LCMD centers: current batch only; `'training_and_batch'` also starts from historical training structures. Ignored by independent/random selection. |
 | `weight_clusters` | `True` | Weight LCMD cluster squared-distance sums by acquisition score. |
 | `weight_points` | `True` | Weight within-cluster squared-distance selection by acquisition score. |
 | `random_fidelity` | `'random'` | Random policy: `random`, `pbe`, or `r2scan`. |

@@ -56,6 +56,24 @@ class LCMDTest(unittest.TestCase):
         self.assertEqual([s.structure_id for s in got], ["b", "a"])
         self.assertEqual(trace[1]["fallback"], "zero_cluster_scores")
 
+    def test_default_batch_centers_allow_upgrade_and_reset_each_call(self):
+        pool = table(["a", "b", "c"], [[0], [1], [3]])
+        scores = [AcquisitionScore("a", "r2scan", 100),
+                  AcquisitionScore("a", "pbe", 50),
+                  AcquisitionScore("b", "pbe", 1), AcquisitionScore("c", "pbe", 1)]
+        for _ in range(2):
+            got, trace = select_lcmd(scores, 3, pool_embeddings=pool, return_trace=True)
+            self.assertEqual([item.query for item in got],
+                             [("a", "r2scan"), ("c", "pbe"), ("b", "pbe")])
+            self.assertEqual(trace[0]["fallback"], "no_centers")
+            self.assertIsNone(trace[0]["center_id"])
+            self.assertIsNone(trace[0]["distance"])
+            self.assertEqual(trace[1]["center_id"], "a")
+            self.assertEqual(trace[1]["distance"], 3)
+        explicit_empty = select_lcmd(scores, 3, pool_embeddings=pool,
+                                    training_embeddings=table([], np.empty((0, 1))))
+        self.assertEqual(got, explicit_empty)
+
     def test_empty_centers_zero_scores_ties_and_validation(self):
         empty = table([], np.empty((0, 1)))
         scores = [AcquisitionScore(s, "pbe", 0) for s in ["c", "b", "a"]]

@@ -15,6 +15,7 @@ class SelectionConfig:
     weight_points: bool = True
     random_fidelity: str = "random"
     seed: int = 6786
+    lcmd_center_mode: str = "batch_only"
 
     def __post_init__(self):
         if self.method not in {"random", "predictive_variance", "cross_fidelity_variance_reduction"}:
@@ -27,6 +28,8 @@ class SelectionConfig:
             raise ValueError("k must be a nonnegative integer")
         if self.batch_method not in {"independent", "weighted_lcmd"}:
             raise ValueError("Unknown batch_method")
+        if self.lcmd_center_mode not in {"batch_only", "training_and_batch"}:
+            raise ValueError("lcmd_center_mode must be batch_only or training_and_batch")
         if self.method == "random" and self.batch_method != "independent":
             raise ValueError("Random sampling requires batch_method='independent'; Random x LCMD is not supported")
         if any(type(v) is not bool for v in (self.weight_clusters, self.weight_points)):

@@ -29,7 +29,10 @@ schedules: K=100 for 10 acquisitions and K=200 for 5 acquisitions (22 experiment
 Each acquires 1,000 new structure-fidelity labels. Random uses PBE, r²SCAN, or a
 random eligible fidelity. PV and CFVR each use energy or forces, with independent
 or weighted LCMD selection. Training starts fresh each round and includes the
-final fit after the last acquisition.
+final fit after the last acquisition. Weighted LCMD defaults to batch-only
+centers: the highest-score query starts the batch, and subsequent queries add
+centers within that batch. To compare against historical training centers, set
+`lcmd_center_mode="training_and_batch"` inside `selection_defaults` in the configuration.
 
 From the repository root, these are three uses of the same entry script:
 

@@ -32,13 +32,16 @@ class ExperimentConfigTest(unittest.TestCase):
     def test_selection_paths_and_invalid_combinations(self):
         default = SelectionConfig()
         self.assertTrue(default.weight_clusters and default.weight_points)
+        self.assertEqual(default.lcmd_center_mode, 'batch_only')
+        self.assertEqual(replace(default, lcmd_center_mode='training_and_batch').lcmd_center_mode,
+                         'training_and_batch')
         for mode in ['random', 'pbe', 'r2scan']:
             config = replace(default, method='random', batch_method='independent', random_fidelity=mode)
             self.assertEqual(config.random_fidelity, mode)
         for kw in [dict(method='random'), dict(method='bad'), dict(batch_method='bad'),
                    dict(target_quantity='bad'), dict(hf_fidelity='bad'), dict(k=-1),
                    dict(k=True), dict(seed=-1), dict(seed=True), dict(weight_points=1),
-                   dict(weight_clusters=1), dict(random_fidelity='bad')]:
+                   dict(weight_clusters=1), dict(random_fidelity='bad'), dict(lcmd_center_mode='bad')]:
             with self.assertRaises(ValueError): replace(default, **kw)
 
 

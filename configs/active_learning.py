@@ -260,9 +260,13 @@ selection_defaults = SelectionConfig(
     # "independent": rank by score without batch diversity (or random sampling).
     # "weighted_lcmd": choose diverse structures using backbone scalar features
     # with mean pooling. Random requires independent; Random x LCMD is unsupported.
-    # Training structures initialize centers, including those labeled only at LF;
-    # this can suppress later HF upgrades at the same geometry.
     batch_method="weighted_lcmd",
+    # LCMD only: "batch_only" starts at the highest acquisition score, then uses
+    # this batch's selected structures as centers. Historical LF labels do not
+    # create zero-distance centers that suppress eligible HF upgrades.
+    # "training_and_batch" also initializes centers from historical training
+    # structures; use it to compare with the previous center rule.
+    lcmd_center_mode="batch_only",
     # LCMD only: weight each squared distance by the acquisition score when
     # summing a cluster priority. False uses unweighted squared distances.
     weight_clusters=True,

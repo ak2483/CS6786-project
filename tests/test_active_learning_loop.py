@@ -10,7 +10,7 @@ import numpy as np
 
 from mfip import ModelConfig, TrainingConfig, InferenceConfig
 from mfip.data import NormalizationConfig
-from mfip.active_learning import ActiveLearningConfig, SelectionConfig, run_active_learning
+from mfip.active_learning import AcquisitionScore, ActiveLearningConfig, SelectionConfig, run_active_learning
 from mfip.active_learning import loop
 
 
@@ -184,6 +184,30 @@ class LoopTest(unittest.TestCase):
                         self.assertAlmostEqual(q['score'], q['utility'] / q['cost'])
                     if batch == 'weighted_lcmd':
                         self.assertIn('trace', json.loads((root / 'round_0/state.json').read_text())['selection'])
+
+    def test_center_mode_controls_historical_upgrade_and_is_saved(self):
+        scores = [AcquisitionScore('s1', 'r2scan', 100),
+                  AcquisitionScore('s2', 'pbe', 1)]
+        for mode, expected in [('batch_only', ['s1', 's2']),
+                               ('training_and_batch', ['s2', 's1'])]:
+            with self.subTest(mode=mode):
+                oracle = Oracle()
+                oracle.seen = [('s1', 'pbe')]
+                selection = SelectionConfig(method='predictive_variance', k=2)
+                if mode == 'training_and_batch':
+                    selection = replace(selection, lcmd_center_mode=mode)
+                root = self.root / mode
+                with patch.object(loop, 'score_predictive_variance', return_value=scores):
+                    report = self.run_loop(oracle, selection_config=selection, run_dir=root,
+                                           loop_config=ActiveLearningConfig(rounds=1))
+                queries = report['rounds'][0]['selected_queries']
+                self.assertEqual([q['structure_id'] for q in queries], expected)
+                self.assertIn(('s1', 'r2scan'), oracle.batches[0])
+                saved = json.loads((root / 'round_0/state.json').read_text())['selection']
+                self.assertEqual(saved['lcmd_center_mode'], mode)
+                if mode == 'batch_only':
+                    self.assertEqual(saved['trace'][0]['fallback'], 'no_centers')
+                self.assertEqual(loop.load_active_learning_report(root), report)
 
     def test_no_partial_batch_and_random_fidelity_filter(self):
         oracle = Oracle()

@@ -133,6 +133,7 @@ def run_experiment(oracle, validation, model_config, run_dir):
         selection_config=SelectionConfig(
             method="cross_fidelity_variance_reduction",
             target_quantity="forces", batch_method="weighted_lcmd",
+            lcmd_center_mode="batch_only",
             weight_clusters=True, weight_points=True, k=100, seed=6786,
         ),
         loop_config=ActiveLearningConfig(rounds=10),
@@ -169,15 +170,19 @@ can be `"pbe"`, `"r2scan"`, or `"random"`. Costs are recorded but do not affect
 random sampling probabilities.
 
 LCMD uses mean-pooled scalar backbone features concatenated across ensemble
-members and divided by sqrt(M). Distances determine nearest-center clusters;
+members and divided by sqrt(M). By default, centers contain only structures
+selected in the current batch (`lcmd_center_mode="batch_only"`): start at the
+highest acquisition score, then add each selected structure as a center.
+Historical LF labels therefore do not automatically suppress HF upgrades.
+Use `"training_and_batch"` to also initialize centers from training structures.
+Distances determine nearest-center clusters;
 the two weighting switches multiply squared distance by acquisition score in
 cluster sums and within-cluster selection. Scores already contain cost; do not
 divide by cost again. Disabling both weights gives geometric LCMD, not random sampling.
 
 CFVR is a componentwise local proxy, not exact joint information gain or a
 prediction of retraining benefit. The force extension can depend on coordinate
-orientation. LCMD initializes centers from training structures, which suppresses
-other-fidelity upgrades at those centers. See [workflow details](workflows.md).
+orientation. See [workflow details](workflows.md).
 
 ## Saved results
 

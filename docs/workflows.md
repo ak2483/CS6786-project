@@ -133,10 +133,22 @@ can depend on coordinate orientation. It is not exact full-vector variance reduc
 
 `select_top_k(..., unique_structures=True)` and `select_lcmd` select at most
 one fidelity per structure within a batch. The loop requires exactly K distinct
-eligible structures and rejects invalid selector results. Existing training
-structures initialize LCMD centers. Their zero feature distance suppresses
-other-fidelity upgrades, although fallback behavior can still select them.
-Disabling both LCMD weights does not change this geometric construction.
+eligible structures and rejects invalid selector results. LCMD retains the highest
+scoring eligible fidelity for each structure. With the default
+`SelectionConfig(lcmd_center_mode="batch_only")`, each round starts with no centers:
+select the highest acquisition score first, then use only structures already
+selected in this batch as centers. Historical labels still determine eligibility
+and model predictions, but do not introduce zero-distance centers for HF upgrades.
+The cluster and point priorities both use acquisition-weighted squared distances
+by default; cost is already included in the acquisition score.
+
+Set `lcmd_center_mode="training_and_batch"` to initialize centers from historical
+training structures as well. At the low-level `select_lcmd` API, omit
+`training_embeddings` (or pass `None`) for batch-only centers; pass a training
+embedding table explicitly for historical centers. The latter can suppress
+other-fidelity upgrades through zero distance. Each selected structure is added
+as a center in either mode, and the mode is saved with the round selection trace.
+Disabling both LCMD weights gives geometric selection, not random sampling.
 
 The cost modes are:
 
@@ -181,7 +193,7 @@ The second command includes data-curation checks and needs the `data` extra.
 Use a branch and PR for course-repository changes.
 Package development primarily happens in [dxz222/mfip](https://github.com/dxz222/mfip).
 This checkout copies `src/mfip/` from commit
-`545282486eb09caa3b3ba168bed0fecf0e08fa22`; teammates can edit it here without
+`7ca84a22e1a7f8981c106cd9042c2eed35cba8bc`; teammates can edit it here without
 access to that private repository. Before copying a newer version, reconcile any
 course-side changes and update this source commit. The original active-learning
 workflow by tab-h (course PR #2) is credited in the adapted loop. Previous code

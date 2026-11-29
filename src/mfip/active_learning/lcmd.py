@@ -20,14 +20,17 @@ def _embedding_table(summary):
     return ids, values
 
 
-def select_lcmd(scores, k, *, pool_embeddings, training_embeddings,
+def select_lcmd(scores, k, *, pool_embeddings, training_embeddings=None,
                 weight_clusters=True, weight_points=True, return_trace=False):
     """Select up to k DISTINCT structures, retaining each best eligible fidelity.
 
-    Each embedding table contains structure_ids and embeddings [N,D]. Training
-    structures initialize centers regardless of their observed fidelity. Thus an
-    HF upgrade at an existing LF center has zero distance, an intentional feature
-    of this version. Assignments use unweighted Euclidean distance. Cluster sums
+    Each embedding table contains structure_ids and embeddings [N,D]. By default,
+    centers come only from structures selected in the current batch. The first
+    query maximizes acquisition score; historical labels do not create centers.
+    Passing training_embeddings explicitly initializes historical centers instead
+    (the training_and_batch mode used for comparison). Such centers can suppress
+    other-fidelity upgrades at the same geometry through zero distance.
+    Assignments use unweighted Euclidean distance. Cluster sums
     and within-cluster priorities optionally multiply squared distance by score.
     No score is recomputed and no labels are accessed while constructing a batch.
 
@@ -44,7 +47,10 @@ def select_lcmd(scores, k, *, pool_embeddings, training_embeddings,
     if type(k) is not int or k < 0:
         raise ValueError("k must be a nonnegative integer")
     pool_ids, pool = _embedding_table(pool_embeddings)
-    train_ids, train = _embedding_table(training_embeddings)
+    if training_embeddings is None:
+        train_ids, train = [], np.empty((0, pool.shape[1]))
+    else:
+        train_ids, train = _embedding_table(training_embeddings)
     if pool.shape[1] != train.shape[1]:
         raise ValueError("Pool and training embedding dimensions differ")
     pool_index = {sid: i for i, sid in enumerate(pool_ids)}
