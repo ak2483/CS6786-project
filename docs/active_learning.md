@@ -24,11 +24,23 @@ python scripts/training/train_ensemble.py --pilot --output outputs/initial_pilot
 
 ## Run active learning
 
-From the repository root:
+The configured benchmark compares 11 acquisition/batch strategies under two
+schedules: K=100 for 10 acquisitions and K=200 for 5 acquisitions (22 experiments).
+Each acquires 1,000 new structure-fidelity labels. Random uses PBE, r²SCAN, or a
+random eligible fidelity. PV and CFVR each use energy or forces, with independent
+or weighted LCMD selection. Training starts fresh each round and includes the
+final fit after the last acquisition.
+
+From the repository root, these are three uses of the same entry script:
 
 ```bash
+# List the configured experiments; does not train.
 python scripts/training/run_active_learning.py --list
+
+# Inspect one experiment's resolved settings; does not train.
 python scripts/training/run_active_learning.py --suite k100_r10 --experiment cfvr_forces_lcmd --check
+
+# Start that experiment on the device selected in the configuration.
 python scripts/training/run_active_learning.py --suite k100_r10 --experiment cfvr_forces_lcmd
 ```
 
@@ -96,4 +108,4 @@ The former YAML configs and member-array scripts are replaced by the shared
 Python config and current package ensemble trainer. Use `train_ensemble.py`
 for initial ensemble training. Legacy reports are not silently interpreted
 as the new output format. The previous source remains at the commit documented
-in the [project README](../README.md#development-and-checks).
+in the [development notes](workflows.md#development-and-checks).

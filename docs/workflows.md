@@ -167,3 +167,22 @@ Random runs omit acquisition-score and variance files. LCMD alone writes
 backbone embeddings. The final round has no new queries. A failed/interrupted
 run leaves its state and files for diagnosis, but must not be interpreted as a
 completed R-round experiment.
+
+## Development and checks
+
+Run these checks from the repository root after installing the package.
+
+```bash
+python -m unittest discover -s tests -v
+python -m unittest discover -s scripts/data_preparation -p 'test_*.py' -v
+```
+
+The second command includes data-curation checks and needs the `data` extra.
+Use a branch and PR for course-repository changes.
+Package development primarily happens in [dxz222/mfip](https://github.com/dxz222/mfip).
+This checkout copies `src/mfip/` from commit
+`545282486eb09caa3b3ba168bed0fecf0e08fa22`; teammates can edit it here without
+access to that private repository. Before copying a newer version, reconcile any
+course-side changes and update this source commit. The original active-learning
+workflow by tab-h (course PR #2) is credited in the adapted loop. Previous code
+and environment lock files remain available in Git history.

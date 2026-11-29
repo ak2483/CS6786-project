@@ -1,97 +1,65 @@
 # CS6786 · Multi-fidelity interatomic potentials
 
-Learn an accurate r²SCAN potential-energy surface using PBE and r²SCAN labels,
-with cost-aware active learning on a paired MatPES binary-oxide dataset.
-This repository includes the MFIP package, frozen datasets, runnable examples,
-experiment configurations, and versioned data-provenance records.
+Learn an accurate r²SCAN potential-energy surface using PBE and r²SCAN data,
+with cost-aware active learning on paired MatPES binary oxides.
+
+MFIP combines a shared NequIP backbone with separate fidelity heads and ensemble
+uncertainty estimates. The project compares random sampling, predictive variance,
+and cross-fidelity variance reduction, with independent or diversity-aware batch
+selection. Precomputed DFT labels serve as an offline oracle for these experiments.
 
 ## Installation
 
-Use Python 3.13 in a dedicated environment. Install from this repository root:
+Use Python 3.13. From the repository root:
 
 ```bash
-# Training, notebooks and plotting
 python -m pip install -e '.[nequip,experiments]'
-
-# Alternatively, also include raw-data preparation and audit tools:
-# python -m pip install -e '.[nequip,experiments,data]'
-
-# Optional small CPU check:
-python scripts/training/train_ensemble.py --pilot --output outputs/pilot
 ```
 
-The pilot trains two small CPU members for two epochs. For GPU training,
-install a PyTorch build compatible with your CUDA environment before installing
-the package. All dependencies are declared in `pyproject.toml`. Nothing is
-downloaded from the private MFIP repository.
-To install only the training package: `python -m pip install -e '.[nequip]'`.
+For GPU training, install a PyTorch build compatible with your CUDA environment
+before running this command. Dependencies are defined in [pyproject.toml](pyproject.toml).
 
-| Task | Entry point |
+## Getting started
+
+Start with Tutorial 01, then use Tutorial 02 for the active-learning loop.
+
+| Task | Notebook |
 |---|---|
-| Train and inspect an initial ensemble | [Tutorial 01](tutorials/01_train_nequip_ensemble.ipynb) |
-| Run the full train–select–retrain loop | [Tutorial 02](tutorials/02_active_learning.ipynb) |
-| Compare saved validation/test metrics | [Tutorial 03](tutorials/03_benchmark_analysis.ipynb) |
-| Configure the 22 matched-label experiments | [configs/active_learning.py](configs/active_learning.py) |
-| Use the package API | [Model guide](docs/model.md), [workflow reference](docs/workflows.md) |
-| Understand data versions and screening | [Data guide](docs/data.md) |
-| Find course proposals and planning notes | [Project documents](docs/project/) |
+| Train an ensemble and inspect predictions | [01 · Ensemble training](tutorials/01_train_nequip_ensemble.ipynb) |
+| Select new data and retrain over multiple rounds | [02 · Active learning](tutorials/02_active_learning.ipynb) |
+| Compare saved experiment results | [03 · Benchmark analysis](tutorials/03_benchmark_analysis.ipynb) |
 
-## Active-learning experiments
+The [annotated configuration](configs/active_learning.py) explains the model,
+training, acquisition, and batch-selection parameters. For command-line runs
+and the active-learning benchmark setup, see the [experiment guide](docs/active_learning.md).
 
-```bash
-python scripts/training/run_active_learning.py --list
-python scripts/training/run_active_learning.py --task-index 0 --check
-# Starts training on the device specified in the configuration:
-python scripts/training/run_active_learning.py --task-index 0
-```
+## Data
 
-Eleven strategies are evaluated under K=100 × 10 acquisition rounds and
-K=200 × 5 rounds. Each schedule acquires 1,000 new structure–fidelity labels.
-Random uses PBE only, r²SCAN only, or randomly chosen fidelity. PV and CFVR
-each use energy-only or forces-only scores, with independent or weighted LCMD
-selection. Every round trains a fresh three-member ensemble on all revealed
-labels, including a final fit after the last acquisition.
-
-Data selection and bookkeeping use the same structure-aware cost model.
-Cost is a proxy in arbitrary units, not measured DFT seconds. The model is
-evaluated on held-out validation data; test evaluation is an explicit separate
-command. See [experiment instructions](docs/active_learning.md).
+The repository includes the original Altan dataset (2,496 structures) and a
+screened version (2,486 structures), with paired PBE/r²SCAN energy and force
+labels. Examples default to **`altan_dataset_screened`**. Both versions include
+fixed acquisition-pool, validation, test, and initial-training assignments.
+See the [data guide](docs/data.md) for formats, screening, and preparation.
 
 ## Repository map
 
 ```text
-src/mfip/          reusable model, training, inference and selection code
-data/interface.py  versioned benchmark views and retrospective label oracle
-configs/           shared experiment settings
-scripts/           data preparation and training/evaluation entry points
-tutorials/         three guided notebooks
-data/altan_dataset_original/  original frozen course dataset
-data/altan_dataset_screened/  screened dataset used by current experiments
-reports/           generated diagnostics (ignored by Git)
-docs/              package/workflow guides and historical project documents
-tests/             package and integration tests
-outputs/           generated models, metrics and plots (created on demand; ignored by Git)
+src/         MFIP models, training, inference, and active learning
+configs/     experiment settings
+scripts/     data preparation, training, and evaluation
+tutorials/  guided notebooks
+data/       datasets and their loading interface
+docs/       usage guides and project documents
+tests/      package and integration tests
 ```
 
-Both datasets are intentionally retained. The original contains 2,496 structures;
-the screened version contains 2,486. Current examples select the screened
-version explicitly. Raw MatPES download/curation requires the additional
-`data` optional dependency group; it is not needed to train on the
-included frozen datasets.
+## Documentation
 
-## Development and checks
+- [Model and package usage](docs/model.md)
+- [Configuration reference](docs/configuration.md)
+- [Training and active-learning behavior](docs/workflows.md)
+- [Course proposals and planning notes](docs/project/)
 
-```bash
-python -m unittest discover -s tests -v
-python -m unittest discover -s scripts/data_preparation -p 'test_*.py' -v
-```
-
-The second command includes data-curation checks and needs the `data` extra.
-Use a branch and PR for course-repository changes.
-Package development primarily happens in [dxz222/mfip](https://github.com/dxz222/mfip).
-This checkout copies `src/mfip/` from commit
-`545282486eb09caa3b3ba168bed0fecf0e08fa22`; teammates can edit it here without
-access to that private repository. Before copying a newer version, reconcile any
-course-side changes and update this source commit. The original active-learning
-workflow by tab-h (course PR #2) is credited in the adapted loop. Previous code
-and environment lock files remain available in Git history.
+Built on [NequIP](https://github.com/mir-group/nequip). Package provenance,
+workflow attribution, and developer checks are recorded in the
+[development notes](docs/workflows.md#development-and-checks).
