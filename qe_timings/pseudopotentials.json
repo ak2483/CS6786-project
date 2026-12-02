@@ -1,0 +1,15 @@
+{
+  "library": "PseudoDojo ONCVPSP-PBE-PDv0.4 scalar-relativistic standard",
+  "source": "https://www.pseudo-dojo.org/pseudos/nc-sr-04_pbe_standard/",
+  "metadata_source": "https://github.com/PseudoDojo/ONCVPSP-PBE-PDv0.4/blob/master/standard.djson",
+  "files": {
+    "Al": {"sha256": "b02eaa07c5d98f5eeae1bec4155854a7a94ea3635ca6b42e914f3f7ebd6912fb", "z_valence": 3, "high_cutoff_Ry": 26},
+    "Hf": {"sha256": "d07d52110056548980792a7eb8b696f7c5a1c0945a126dfd1ddb90ea98186003", "z_valence": 12, "high_cutoff_Ry": 35},
+    "Mg": {"sha256": "15cdd9380687a47a1f4bc4ab5fe1f0c6d9c50891350fd8534c8f292b3ce0be14", "z_valence": 10, "high_cutoff_Ry": 48},
+    "O": {"sha256": "2a543889f6522e2a1f94e2c2ff1477e61cb89f25c67b27c54940e8263ec6fb11", "z_valence": 6, "high_cutoff_Ry": 48},
+    "Si": {"sha256": "39822757f53f36e3bf3bfb779356152a8d3f21199c7db9dd5a931e5d18c45282", "z_valence": 4, "high_cutoff_Ry": 24},
+    "Ti": {"sha256": "c33e68554a687043cdd03f175f0c482b4ba30c41b93cb5f75ee46da96fcc4506", "z_valence": 12, "high_cutoff_Ry": 46},
+    "Zn": {"sha256": "baaf5117e5ef03b8ab97977e1e9dee10f2e241c635f027f6bd12a2e41d2b2678", "z_valence": 20, "high_cutoff_Ry": 48},
+    "Zr": {"sha256": "3d046a1f8b0e83f3778eb7b3afc3ad29301ae1fee4bd1d3e20768e2bc7fcc890", "z_valence": 12, "high_cutoff_Ry": 49}
+  }
+}

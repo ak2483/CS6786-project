@@ -1,0 +1,19 @@
+case,fidelity,repeat,started_utc,launcher,cores,wall_seconds,allocated_core_hours,return_code,scf_converged,job_done,output_file,error_file
+01_mgo_2,pbe,1,2026-12-02T18:46:43.949215+00:00,qe-mpirun -np 2 pw.x -npool 2,2,31.431455,0.01746192,0,True,True,results/01_mgo_2_pbe_rep1.out,results/01_mgo_2_pbe_rep1.err
+01_mgo_2,r2scan,1,2026-12-02T18:47:15.381125+00:00,qe-mpirun -np 2 pw.x -npool 2,2,0.968754,0.00053820,2,False,False,results/01_mgo_2_r2scan_rep1.out,results/01_mgo_2_r2scan_rep1.err
+01_mgo_2,pbe,1,2026-12-02T18:49:41.120957+00:00,qe-mpirun -np 2 pw.x -npool 2,2,31.302928,0.01739052,0,True,True,results/01_mgo_2_pbe_libxc_rep1.out,results/01_mgo_2_pbe_libxc_rep1.err
+01_mgo_2,r2scan,1,2026-12-02T18:50:12.424387+00:00,qe-mpirun -np 2 pw.x -npool 2,2,87.886732,0.04882596,0,True,True,results/01_mgo_2_r2scan_libxc_rep1.out,results/01_mgo_2_r2scan_libxc_rep1.err
+02_zno_2,r2scan,1,2026-12-02T18:54:04.072557+00:00,qe-mpirun -np 2 pw.x -npool 2,2,128.896791,0.07160933,0,True,True,results/02_zno_2_r2scan_rep1.out,results/02_zno_2_r2scan_rep1.err
+02_zno_2,pbe,1,2026-12-02T18:56:12.969747+00:00,qe-mpirun -np 2 pw.x -npool 2,2,43.489786,0.02416099,0,True,True,results/02_zno_2_pbe_rep1.out,results/02_zno_2_pbe_rep1.err
+03_hfo2_3,pbe,1,2026-12-02T18:56:56.459870+00:00,qe-mpirun -np 2 pw.x -npool 2,2,28.870139,0.01603897,0,True,True,results/03_hfo2_3_pbe_rep1.out,results/03_hfo2_3_pbe_rep1.err
+03_hfo2_3,r2scan,1,2026-12-02T18:57:25.330353+00:00,qe-mpirun -np 2 pw.x -npool 2,2,70.442631,0.03913480,0,True,True,results/03_hfo2_3_r2scan_rep1.out,results/03_hfo2_3_r2scan_rep1.err
+04_sio2_6,r2scan,1,2026-12-02T18:58:35.773325+00:00,qe-mpirun -np 2 pw.x -npool 2,2,142.771691,0.07931761,0,True,True,results/04_sio2_6_r2scan_rep1.out,results/04_sio2_6_r2scan_rep1.err
+04_sio2_6,pbe,1,2026-12-02T19:00:58.545365+00:00,qe-mpirun -np 2 pw.x -npool 2,2,58.103861,0.03227992,0,True,True,results/04_sio2_6_pbe_rep1.out,results/04_sio2_6_pbe_rep1.err
+05_al2o3_10,pbe,1,2026-12-02T19:01:56.649573+00:00,qe-mpirun -np 2 pw.x -npool 2,2,7.240009,0.00402223,0,True,True,results/05_al2o3_10_pbe_rep1.out,results/05_al2o3_10_pbe_rep1.err
+05_al2o3_10,r2scan,1,2026-12-02T19:02:03.889930+00:00,qe-mpirun -np 2 pw.x -npool 2,2,15.415330,0.00856407,0,True,True,results/05_al2o3_10_r2scan_rep1.out,results/05_al2o3_10_r2scan_rep1.err
+06_tio2_12,r2scan,1,2026-12-02T19:02:19.305617+00:00,qe-mpirun -np 2 pw.x -npool 2,2,597.831909,0.33212884,0,True,True,results/06_tio2_12_r2scan_rep1.out,results/06_tio2_12_r2scan_rep1.err
+06_tio2_12,pbe,1,2026-12-02T19:12:17.137885+00:00,qe-mpirun -np 2 pw.x -npool 2,2,136.568433,0.07587135,0,True,True,results/06_tio2_12_pbe_rep1.out,results/06_tio2_12_pbe_rep1.err
+07_sio2_18,pbe,1,2026-12-02T19:14:33.706676+00:00,qe-mpirun -np 2 pw.x -npool 2,2,48.287850,0.02682658,0,True,True,results/07_sio2_18_pbe_rep1.out,results/07_sio2_18_pbe_rep1.err
+07_sio2_18,r2scan,1,2026-12-02T19:15:21.994931+00:00,qe-mpirun -np 2 pw.x -npool 2,2,114.981390,0.06387855,0,True,True,results/07_sio2_18_r2scan_rep1.out,results/07_sio2_18_r2scan_rep1.err
+08_zro2_36,r2scan,1,2026-12-02T19:17:16.976732+00:00,qe-mpirun -np 2 pw.x -npool 2,2,403.296411,0.22405356,0,True,True,results/08_zro2_36_r2scan_rep1.out,results/08_zro2_36_r2scan_rep1.err
+08_zro2_36,pbe,1,2026-12-02T19:24:00.273561+00:00,qe-mpirun -np 2 pw.x -npool 2,2,193.178676,0.10732149,0,True,True,results/08_zro2_36_pbe_rep1.out,results/08_zro2_36_pbe_rep1.err

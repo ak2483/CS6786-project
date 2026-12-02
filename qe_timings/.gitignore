@@ -1,0 +1,12 @@
+/pseudo/
+/scratch/
+/results/*
+!/results/summary.json
+!/results/timings.csv
+__pycache__/
+*.pyc
+*.out
+*.err
+*.upf
+*.UPF
+*.upf.gz

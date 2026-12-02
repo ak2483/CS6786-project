@@ -1,0 +1,40 @@
+! 01_mgo_2 | matpes-20240214_1265_32 | 230b2c387f3eee8bf312f9b7f1be722667e935a37de4b55462afcf3131cb3daf7ef1926923362a1e81f32caa3c90c7d2fb35b2373c4223b9baf43071237fc6d9
+! Static energy/force timing only; run from qe_timing/.
+&CONTROL
+  calculation = 'scf',
+  prefix = '01_mgo_2_pbe',
+  outdir = './scratch/01_mgo_2_pbe/',
+  pseudo_dir = './pseudo/',
+  tprnfor = .true.,
+  tstress = .false.,
+  disk_io = 'low',
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 2,
+  ntyp = 2,
+  input_dft = 'PBE',
+  ecutwfc = 50,
+  ecutrho = 400,
+  nspin = 1,
+  occupations = 'smearing',
+  smearing = 'mv',
+  degauss = 0.01,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  electron_maxstep = 200,
+  mixing_beta = 0.3,
+/
+ATOMIC_SPECIES
+O 15.99900000 O.upf
+Mg 24.30500000 Mg.upf
+ATOMIC_POSITIONS crystal
+Mg 0.063868373529139 0.846392372031211 0.933768757675146
+O 0.565866109735950 0.039060427524838 0.453570254872723
+K_POINTS automatic
+11 10 11 0 0 0
+CELL_PARAMETERS angstrom
+2.664908892977398 0.000000000000000 0.000000000000000
+0.082212633267878 3.003276992911589 0.000000000000000
+0.267736056370860 -0.242148536282334 2.741449613685370

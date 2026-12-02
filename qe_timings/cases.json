@@ -1,0 +1,145 @@
+{
+  "source_dataset": "data/altan_dataset_screened",
+  "selection": "Geometry-only median volume per atom within each fixed system/formula/size stratum; min periodic distance/radius ratio >= 0.8",
+  "kspacing_inv_A": 0.22,
+  "ecutwfc_Ry": 50,
+  "ecutrho_Ry": 400,
+  "cases": [
+    {
+      "case": "01_mgo_2",
+      "structure_id": "230b2c387f3eee8bf312f9b7f1be722667e935a37de4b55462afcf3131cb3daf7ef1926923362a1e81f32caa3c90c7d2fb35b2373c4223b9baf43071237fc6d9",
+      "source_id": "matpes-20240214_1265_32",
+      "parent_id": "mp-1265",
+      "split": "acquisition_pool",
+      "chemical_system": "Mg-O",
+      "formula_as_stored": "MgO",
+      "nat": 2,
+      "volume_A3_per_atom": 10.970541,
+      "kmesh": [
+        11,
+        10,
+        11
+      ],
+      "full_mesh_kpoints": 1210
+    },
+    {
+      "case": "02_zno_2",
+      "structure_id": "efaca642a2e3c0c5a559125e3b6b93d811288423050173bc207be02f2823b21c8bf2425df21a683b18ed25dd54f23f2ae1837881baa503b99e5cc11c5f1bc3e9",
+      "source_id": "matpes-20240214_2229_2",
+      "parent_id": "mp-2229",
+      "split": "acquisition_pool",
+      "chemical_system": "Zn-O",
+      "formula_as_stored": "OZn",
+      "nat": 2,
+      "volume_A3_per_atom": 11.539127,
+      "kmesh": [
+        11,
+        11,
+        11
+      ],
+      "full_mesh_kpoints": 1331
+    },
+    {
+      "case": "03_hfo2_3",
+      "structure_id": "a43097c661e0bcb6c850b9728eb6efbec4b49a673a0d06be70b1fd4ace739bff4e5529fb7a15317727293e8b31758c2f960a8d662118d55436fe34dd2fddf56c",
+      "source_id": "matpes-20240214_550893_26",
+      "parent_id": "mp-550893",
+      "split": "acquisition_pool",
+      "chemical_system": "Hf-O",
+      "formula_as_stored": "HfO2",
+      "nat": 3,
+      "volume_A3_per_atom": 12.629586,
+      "kmesh": [
+        8,
+        10,
+        9
+      ],
+      "full_mesh_kpoints": 720
+    },
+    {
+      "case": "04_sio2_6",
+      "structure_id": "ed502d8bdf3dad05107af3f821dc691396e7dd0531c84f2f3b13e17da75c133285674a657d9378477307f856a74b8bfd80653f3acd83a68756668a6a03ad6654",
+      "source_id": "matpes-20240214_6947_3",
+      "parent_id": "mp-6947",
+      "split": "acquisition_pool",
+      "chemical_system": "Si-O",
+      "formula_as_stored": "O2Si",
+      "nat": 6,
+      "volume_A3_per_atom": 15.142457,
+      "kmesh": [
+        7,
+        5,
+        14
+      ],
+      "full_mesh_kpoints": 490
+    },
+    {
+      "case": "05_al2o3_10",
+      "structure_id": "07764f484281dd07912181b88729e7293f5011f5b5a667d5d4c17a432801df5e537c3d656075dd468b9ac3010cb2943d2a31bd883281e015955690a4ace966c5",
+      "source_id": "mp-1105018",
+      "parent_id": "mp-1105018",
+      "split": "acquisition_pool",
+      "chemical_system": "Al-O",
+      "formula_as_stored": "Al2O3",
+      "nat": 10,
+      "volume_A3_per_atom": 9.821229,
+      "kmesh": [
+        7,
+        7,
+        7
+      ],
+      "full_mesh_kpoints": 343
+    },
+    {
+      "case": "06_tio2_12",
+      "structure_id": "ed5485316248c81073ec65a90958faf7101dfd3f69b637e2fb11a539b28b611747cc608e884bf28286820dec1a3760de852369391353db519daeb5a1b2993e7a",
+      "source_id": "mp-2657",
+      "parent_id": "mp-2657",
+      "split": "acquisition_pool",
+      "chemical_system": "Ti-O",
+      "formula_as_stored": "O2Ti",
+      "nat": 12,
+      "volume_A3_per_atom": 10.435422,
+      "kmesh": [
+        7,
+        7,
+        7
+      ],
+      "full_mesh_kpoints": 343
+    },
+    {
+      "case": "07_sio2_18",
+      "structure_id": "49f49568d86b12fa7bdc05425e0735e0c8b563dee971b9fd7656a5a05b180c53a5813dbd142a8aa257ad202f613797243b2cbd5ef91007d8454846c4805883af",
+      "source_id": "mp-639463",
+      "parent_id": "mp-639463",
+      "split": "acquisition_pool",
+      "chemical_system": "Si-O",
+      "formula_as_stored": "O2Si",
+      "nat": 18,
+      "volume_A3_per_atom": 17.588627,
+      "kmesh": [
+        6,
+        4,
+        4
+      ],
+      "full_mesh_kpoints": 96
+    },
+    {
+      "case": "08_zro2_36",
+      "structure_id": "52be065e95af744b050754f8e07b9f5cc92395c1d6897129f7fc727ee3c36e831546038ffb0048a9189dbd0774b5a17c698d345a7d96d9966dbc7e195fd9b092",
+      "source_id": "mp-775980",
+      "parent_id": "mp-775980",
+      "split": "acquisition_pool",
+      "chemical_system": "Zr-O",
+      "formula_as_stored": "O2Zr",
+      "nat": 36,
+      "volume_A3_per_atom": 12.778308,
+      "kmesh": [
+        6,
+        5,
+        2
+      ],
+      "full_mesh_kpoints": 60
+    }
+  ]
+}
