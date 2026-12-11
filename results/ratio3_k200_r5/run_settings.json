@@ -1,0 +1,126 @@
+{
+  "model": {
+    "species": [
+      13,
+      20,
+      31,
+      32,
+      72,
+      49,
+      19,
+      3,
+      12,
+      11,
+      8,
+      14,
+      50,
+      22,
+      30,
+      40
+    ],
+    "cutoff": 5.0,
+    "num_layers": 3,
+    "num_features": 32,
+    "l_max": 1,
+    "parity": false,
+    "num_basis": 8,
+    "invariant_layers": 2,
+    "invariant_neurons": 64,
+    "dtype": "float32"
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 5,
+    "learning_rate": 0.01,
+    "device": "cuda",
+    "patience": 20,
+    "energy_weight": 1.0,
+    "force_weight": 5.0,
+    "loss_type": "huber",
+    "huber_delta_energy": 0.15,
+    "huber_delta_force": 0.2,
+    "scheduler_factor": 0.6,
+    "scheduler_patience": 5,
+    "scheduler_min_lr": 1e-06,
+    "ema_decay": 0.999,
+    "monitor": "weighted_mae",
+    "early_stopping_min_delta": 0.001,
+    "scheduler_threshold": 0.2,
+    "monitor_initial": false,
+    "gradient_clip_norm": 1.0,
+    "member_seeds": [
+      6786,
+      2473,
+      9105
+    ],
+    "parallel": true,
+    "log_every": 10
+  },
+  "cost": {
+    "method": "structure_aware",
+    "pbe_cost": 1.0,
+    "r2scan_cost": 3.0,
+    "kspacing": 0.22,
+    "electron_exponent": 0.636,
+    "volume_exponent": 1.342,
+    "kpoint_exponent": 1.0
+  },
+  "selection": {
+    "pv_forces_independent": {
+      "method": "predictive_variance",
+      "target_quantity": "forces",
+      "hf_fidelity": "r2scan",
+      "k": 100,
+      "batch_method": "independent",
+      "weight_clusters": true,
+      "weight_points": true,
+      "random_fidelity": "random",
+      "seed": 6786,
+      "lcmd_center_mode": "batch_only"
+    },
+    "cfvr_forces_independent": {
+      "method": "cross_fidelity_variance_reduction",
+      "target_quantity": "forces",
+      "hf_fidelity": "r2scan",
+      "k": 100,
+      "batch_method": "independent",
+      "weight_clusters": true,
+      "weight_points": true,
+      "random_fidelity": "random",
+      "seed": 6786,
+      "lcmd_center_mode": "batch_only"
+    },
+    "pv_forces_lcmd": {
+      "method": "predictive_variance",
+      "target_quantity": "forces",
+      "hf_fidelity": "r2scan",
+      "k": 100,
+      "batch_method": "weighted_lcmd",
+      "weight_clusters": true,
+      "weight_points": true,
+      "random_fidelity": "random",
+      "seed": 6786,
+      "lcmd_center_mode": "batch_only"
+    },
+    "cfvr_forces_lcmd": {
+      "method": "cross_fidelity_variance_reduction",
+      "target_quantity": "forces",
+      "hf_fidelity": "r2scan",
+      "k": 100,
+      "batch_method": "weighted_lcmd",
+      "weight_clusters": true,
+      "weight_points": true,
+      "random_fidelity": "random",
+      "seed": 6786,
+      "lcmd_center_mode": "batch_only"
+    }
+  },
+  "schedules": {
+    "k200_r5": {
+      "k": 200,
+      "rounds": 5
+    }
+  },
+  "dataset": "altan_dataset_screened",
+  "run_id": "run_0"
+}

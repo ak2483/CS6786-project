@@ -1,0 +1,43 @@
+{
+  "trajectories": [
+    {
+      "policy": "pv_forces_independent",
+      "completed_rounds": 6,
+      "final_labels": 1200,
+      "checkpoints_verified": true,
+      "test_structures": 367,
+      "test_force_components": 9051
+    },
+    {
+      "policy": "cfvr_forces_independent",
+      "completed_rounds": 6,
+      "final_labels": 1200,
+      "checkpoints_verified": true,
+      "test_structures": 367,
+      "test_force_components": 9051
+    },
+    {
+      "policy": "pv_forces_lcmd",
+      "completed_rounds": 6,
+      "final_labels": 1200,
+      "checkpoints_verified": true,
+      "test_structures": 367,
+      "test_force_components": 9051
+    },
+    {
+      "policy": "cfvr_forces_lcmd",
+      "completed_rounds": 6,
+      "final_labels": 1200,
+      "checkpoints_verified": true,
+      "test_structures": 367,
+      "test_force_components": 9051
+    }
+  ],
+  "source_unchanged": true,
+  "initial_label_sets_identical": true,
+  "total_member_fits": 72,
+  "member_fits_reaching_epoch_cap": 71,
+  "elapsed_hours": 4.458384736944444,
+  "old_raw_results_found": false,
+  "baseline_costs_reproduce_published_rounding": true
+}

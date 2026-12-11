@@ -1,0 +1,54 @@
+1:3 COST-RATIO SENSITIVITY ANALYSIS
+
+The broad conclusions of the 1:4 study survive, with a notable reversal in the LCMD force-error ranking. The comparison below uses the matching K=200, R=5 schedule only. All four new policies use force-based acquisition.
+
+All four trajectories completed: six ensemble fits each, 72 individual model fits, 1,200 final labels. Runtime was 4 hours 28 minutes. Saved source hashes match the launched study. Every 200-query acquisition batch contained 200 distinct structures, the final query ledgers and costs reconcile, and all checkpoints are present.
+
+I evaluated every saved round on the held-out test set (367 structures; 9,051 Cartesian force components). Presentation.pdf also reports test errors. Existing run metrics.csv files contain validation errors and were not used in the cross-ratio accuracy table. Ensemble errors below come from the ensemble mean prediction, rather than averaging individual-member errors.
+
+OLD 1:4 -> NEW 1:3 (r2SCAN TEST; FINAL ROUND)
+Policy                      Energy meV/atom    Force meV/A      Proxy cost, billions
+PV independent               191.8 ->  175.4   383.7 ->  382.8   3.010 -> 2.652
+CFVR independent             193.3 ->  179.8   381.3 ->  378.2   2.910 -> 2.552
+PV + LCMD                    142.4 ->  145.1   370.3 ->  355.1   3.340 -> 2.951
+CFVR + LCMD                  150.6 ->  151.5   365.6 ->  374.2   3.210 -> 2.798
+
+The published values are rounded and come from Presentation.pdf, slide 40. Slide 23 supplies the old independent-policy high-fidelity query counts. Slide 47 supplies the detailed training settings; slide 48 confirms the 1:4 cost convention. Model architecture, training options, initial dataset, and member seeds match the stated protocol.
+
+WHAT REMAINS SIMILAR
+Independent-policy force errors barely change: PV improves 0.23%, CFVR improves 0.82%. Their energy errors improve 8.56% and 6.98%, respectively. LCMD energy errors move only +1.90% for PV and +0.61% for CFVR. CFVR remains less expensive and buys fewer HF labels than PV within either batch-selection mode.
+
+WHAT CHANGES
+With LCMD, PV force MAE improves 4.10% (370.3 to 355.1 meV/A), whereas CFVR worsens 2.35% (365.6 to 374.2). PV + LCMD has the best final energy and force accuracy of the four new runs. It costs 5.46% more than CFVR + LCMD; CFVR + LCMD remains a cheaper option, so neither dominates the other on all three outcomes. Independent CFVR has lower force error and lower cost than independent PV, but slightly higher energy error.
+
+HIGH-FIDELITY QUERY ALLOCATION
+Counts exclude the 100 common r2SCAN seed labels. PV independent buys 118 new HF labels (previously 97, +21.6%); CFVR independent buys 93 (previously 68, +36.8%). PV + LCMD buys 169 and CFVR + LCMD buys 127; the slides do not supply their old counts for K=200. Thus 83.1%-90.7% of all new queries are still PBE. CFVR buys 21.2% fewer new HF labels than PV under independent selection and 24.9% fewer under LCMD.
+Cheaper HF labels are more competitive in the cost-normalized scores, consistent with the increase in HF purchases. In the scalar CFVR illustration, LF wins over HF when correlation-squared exceeds 1/rho; lowering rho from 4 to 3 raises the absolute-correlation threshold from 0.5 to about 0.577. The implemented componentwise force average is more complex than this scalar illustration.
+
+RANDOM BASELINES AT THE NEW COST RATIO
+No original raw AL outputs or checkpoints were found in the local checkout or fetched remote Git history. I reconstructed the deterministic random query sequences without retraining. All three reconstructed 1:4 final costs reproduce the PDF values to the displayed rounding, supporting use of those sequences for repricing. Accuracy is retained from the published final test table, not newly evaluated from old checkpoints.
+Baseline                  Energy meV/atom    Force meV/A    Repriced 1:3 cost, billions
+random_pbe                    327.5              407.8              3.034
+random_r2scan                 205.3              404.7              6.645
+random_mf                     173.4              404.3              4.783
+
+Against repriced Random MF, PV + LCMD costs 38.3% less, with 16.3% lower energy MAE and 12.2% lower force MAE. CFVR + LCMD costs 41.5% less, with 12.6% lower energy MAE and 7.5% lower force MAE. The independent policies cost 44.6%-46.6% less with 5.3%-6.5% lower force MAE, but have slightly higher energy MAE than Random MF.
+Only final random accuracy is available; do not claim matched-error cost-to-threshold improvements or reconstruct intermediate random error curves from final values.
+
+COST ACCOUNTING
+Raw totals at different cost ratios use different prices. The old-to-new decreases of about 12% are not a direct measure of improved acquisition. Repricing each new query set at 1:4 gives the following decomposition:
+Policy                      New queries at 1:4   HF repricing discount   New queries at 1:3
+PV independent                3.065                  0.413                  2.652
+CFVR independent              2.941                  0.389                  2.552
+PV + LCMD                     3.454                  0.503                  2.951
+CFVR + LCMD                   3.242                  0.444                  2.798
+At the old prices, these new query sets would actually be slightly more expensive than the old published totals. The lower bill mainly reflects cheaper HF labels, partly offset by changes in selected queries. The common paired seed itself drops from 1.5365 to 1.2292 billion cost units, so seed repricing explains much of the total reduction. Use one cost ratio for all baselines when comparing methods.
+
+LEARNING TRAJECTORIES AND LIMITS
+LCMD generally improves learning earlier, especially energy accuracy. Independent CFVR energy error initially worsens (about 302 -> 410 -> 472 meV/atom) before recovering to 180; these are force-targeted selections and energy accuracy need not improve monotonically. CFVR + LCMD force MAE is 370.0 at round 4 and 374.2 at round 5. The table consistently reports round 5, not the best test round.
+71 of 72 model fits reach the 100-epoch cap. These results describe the fixed training budget, not established convergence. There is one AL trajectory per policy: three members quantify variation conditional on one selected dataset, not independent AL repeats. Even identical initial labeled sets produced small initial-ensemble differences across the new GPU fits; without paired old raw outputs, metric changes cannot be attributed entirely to the cost ratio. No significance claim is justified.
+
+SUGGESTED REPORTING
+"Reducing the assumed PBE:r2SCAN cost ratio from 1:4 to 1:3 preserved the main accuracy-cost tradeoff in the K=200 x 5 sensitivity study. CFVR continued to purchase fewer high-fidelity labels and use less proxy cost than PV. Both LCMD variants retained similar energy accuracy to the original study, while the force-error ranking changed: PV + LCMD achieved the lowest final force MAE in this rerun. Relative to the repriced random mixed-fidelity reference, LCMD policies used 38%-42% less labeling cost with lower final energy and force errors. These are single-trajectory observations."
+
+Artifacts: comparison_final.csv, learning_curves.csv, test_member_metrics.csv, random_baselines_repriced.csv, comparisons_to_random.csv, published_ratio4_final.csv, audit.json; the original evaluation CSVs contain per-round ensemble and member results. Figures are available as PNG and PDF. Run .venv/bin/python results/ratio3_k200_r5/plot_results.py to regenerate the figures from the archived CSVs without checkpoints or a GPU. The full numerical audit script and original checkpoints remain local under outputs/analysis_ratio3 and outputs/active_learning/ratio3_forces_20261207; they are not included in this results archive. evaluate_saved.py can regenerate the test evaluation CSVs when those local checkpoints are present. run_settings.json records the resolved experiment settings, and provenance.json records the training source hashes and package versions. Presentation.pdf is not included; published_ratio4_final.csv preserves its tabulated results and source slide numbers.

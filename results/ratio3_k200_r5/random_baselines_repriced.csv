@@ -1,0 +1,19 @@
+policy,round,cost_ratio4,cost_ratio3,pbe_labels,r2scan_labels,energy_meV_atom,force_meV_A,metric_source
+random_pbe,0,1536524317.7630575,1229219454.210446,100,100,,,published final accuracy; reconstructed query costs
+random_pbe,1,1860828079.7159545,1553523216.163343,300,100,,,published final accuracy; reconstructed query costs
+random_pbe,2,2193115592.4285707,1885810728.8759594,500,100,,,published final accuracy; reconstructed query costs
+random_pbe,3,2637722971.9727793,2330418108.420168,700,100,,,published final accuracy; reconstructed query costs
+random_pbe,4,2977782137.8050365,2670477274.252425,900,100,,,published final accuracy; reconstructed query costs
+random_pbe,5,3341712714.724494,3034407851.1718826,1100,100,327.5,407.8,published final accuracy; reconstructed query costs
+random_r2scan,0,1536524317.7630575,1229219454.210446,100,100,,,published final accuracy; reconstructed query costs
+random_r2scan,1,2833739365.574646,2202130740.069137,100,300,,,published final accuracy; reconstructed query costs
+random_r2scan,2,4162889416.4251113,3198993278.2069864,100,500,,,published final accuracy; reconstructed query costs
+random_r2scan,3,5941318934.601946,4532815416.839612,100,700,,,published final accuracy; reconstructed query costs
+random_r2scan,4,7301555597.930975,5552992914.336384,100,900,,,published final accuracy; reconstructed query costs
+random_r2scan,5,8757277905.608805,6644784645.094756,100,1100,205.3,404.7,published final accuracy; reconstructed query costs
+random_mf,0,1536524317.7630575,1229219454.210446,100,100,,,published final accuracy; reconstructed query costs
+random_mf,1,2384471586.4016275,1902618887.2871249,194,206,,,published final accuracy; reconstructed query costs
+random_mf,2,3174718109.671053,2542352636.790623,305,295,,,published final accuracy; reconstructed query costs
+random_mf,3,4310816909.665912,3423090147.909026,391,409,,,published final accuracy; reconstructed query costs
+random_mf,4,5136979215.940197,4079863923.547334,488,512,,,published final accuracy; reconstructed query costs
+random_mf,5,5995940729.40726,4783041491.361748,593,607,173.4,404.3,published final accuracy; reconstructed query costs

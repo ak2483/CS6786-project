@@ -55,6 +55,9 @@ tests/      package and integration tests
 
 ## Documentation
 
+- [1:3 cost-ratio sensitivity results](results/ratio3_k200_r5/report.txt): four
+  force-based PV/CFVR experiments at K=200 × 5, with test metrics, repriced random
+  baselines, comparison figures, and experiment settings.
 - [Model and package usage](docs/model.md)
 - [Configuration reference](docs/configuration.md)
 - [Training and active-learning behavior](docs/workflows.md)
